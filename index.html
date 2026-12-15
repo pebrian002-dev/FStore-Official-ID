@@ -59,27 +59,58 @@ footer{background:#fff;border-top:1px solid var(--line);color:var(--muted);font-
 .footer-in{max-width:1160px;margin:auto;padding:22px 24px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 28px}
 footer a{color:#486581;text-decoration:none;margin-right:16px}
 @media(max-width:900px){
-  .layout{grid-template-columns:minmax(0,760px);gap:24px}
-  .toc{position:static;background:#fff;border:1px solid var(--line);border-radius:8px;padding:16px 18px}
-  .toc a{display:inline-block;border:0;padding:4px 14px 4px 0}
-  .toc .services{margin-top:14px}
+  .wrap{padding:26px 18px 52px}
+  .layout{grid-template-columns:minmax(0,760px);gap:18px}
+  .toc{position:static;background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 16px;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+  .toc::-webkit-scrollbar{display:none}
+  .toc p{display:none}
+  .toc a{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:6px 12px;margin-right:8px;background:#fff;font-size:13px}
+  .toc a:hover{border-color:var(--blue)}
 }
 @media(max-width:680px){
-  .header-in{padding:10px 16px;gap:14px}
-  .logo img{height:36px}.logo span{display:none}.logo b{font-size:16px}
-  .menu-btn{display:block}
-  .nav{display:none;position:absolute;top:100%;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);padding:10px 16px 16px;flex-direction:column;align-items:stretch;gap:2px;box-shadow:0 14px 24px rgba(15,42,68,.10)}
+  body{font-size:15px;padding-bottom:68px}
+  .header-in{padding:9px 14px;gap:12px}
+  .logo img{height:34px;max-width:105px}
+  .menu-btn{display:block;padding:8px 14px}
+  .nav{display:none;position:absolute;top:100%;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);padding:8px 16px 16px;flex-direction:column;align-items:stretch;gap:0;box-shadow:0 14px 24px rgba(15,42,68,.10);max-height:calc(100dvh - 58px);overflow:auto}
   .nav.open{display:flex}
-  .nav a{padding:10px 4px;border-bottom:1px solid #eef2f6}
-  .nav .wa{text-align:center;margin-top:10px;border:0}
-  .wrap{padding:24px 14px 44px}
-  article{padding:28px 20px}
-  h1{font-size:29px}
+  .nav a{padding:13px 2px;border-bottom:1px solid #eef2f6;font-size:15px}
+  .nav .wa{text-align:center;margin-top:12px;border:0;padding:12px}
+  .wrap{padding:18px 12px 36px}
+  .path{margin-bottom:12px;font-size:12.5px}
+  .layout{gap:12px}
+  .toc{padding:10px 12px;border-radius:8px}
+  .toc a{padding:6px 11px;font-size:12.5px}
+  article{padding:24px 18px;border-radius:8px}
+  h1{font-size:27px;margin-bottom:7px}
+  .updated{margin-bottom:18px}
+  .lead{font-size:15.5px;margin-bottom:20px}
+  .facts{grid-template-columns:repeat(3,1fr);margin:20px 0 4px}
+  .fact{padding:12px 10px 12px 0}
+  .fact+.fact{padding-left:10px}
+  .fact small{font-size:10px;line-height:1.35}
+  .fact strong{font-size:13px;line-height:1.4;display:block}
+  h2{font-size:19px;margin:30px 0 10px;scroll-margin-top:76px}
+  ul,ol{padding-left:21px}
+  .note{padding:12px 13px}
+  summary{padding:2px 0}
+  .contact{padding:20px 18px;margin-top:30px}
+  .contact a{display:block;text-align:center;padding:12px}
+  .mobile-claim{display:flex!important}
+  .footer-in{padding:18px 16px}
+}
+.mobile-claim{display:none;position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom));gap:10px;align-items:center}
+.mobile-claim div{flex:1;min-width:0}
+.mobile-claim b{display:block;color:var(--navy);font-size:13.5px;line-height:1.3}
+.mobile-claim span{font-size:12px;color:var(--muted)}
+.mobile-claim a{background:var(--green);color:#fff;text-decoration:none;font-weight:800;padding:11px 15px;border-radius:6px;white-space:nowrap}
+@media(max-width:380px){
   .facts{grid-template-columns:1fr}
-  .fact{padding:13px 0}
+  .fact{padding:11px 0}
   .fact+.fact{border-left:0;border-top:1px solid var(--line);padding-left:0}
-  .contact{padding:20px}
-  .contact a{display:block;text-align:center}
+  .fact strong{font-size:14px}
+  article{padding:22px 16px}
+  h1{font-size:25px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -183,6 +214,7 @@ footer a{color:#486581;text-decoration:none;margin-right:16px}
   </div>
 </main>
 
+<div class="mobile-claim"><div><b>Butuh klaim garansi?</b><span>Siapkan video bukti login</span></div><a href="https://wa.me/6285133334542" target="_blank" rel="noopener noreferrer">Chat Admin</a></div>
 <footer>
   <div class="footer-in">
     <div>&copy; 2026 FStore Official</div>
