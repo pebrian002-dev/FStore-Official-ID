@@ -1,16 +1,62 @@
 import { supabase } from './supabase.js';
 
-// Fungsi membuat token unik (8 karakter)
+// Token tautan dibuat dengan generator acak kriptografis.
 function generateToken() {
-    return Math.random().toString(36).substring(2, 10);
+    const bytes = new Uint8Array(18);
+    crypto.getRandomValues(bytes);
+    return bytesToBase64Url(bytes);
+}
+
+function bytesToBase64Url(bytes) {
+    let binary = '';
+    bytes.forEach((byte) => { binary += String.fromCharCode(byte); });
+    return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/g, '');
+}
+
+function bytesToBase64(bytes) {
+    let binary = '';
+    bytes.forEach((byte) => { binary += String.fromCharCode(byte); });
+    return btoa(binary);
+}
+
+// Catatan berpassword dienkripsi di browser sebelum dikirim ke Supabase.
+// Password tidak pernah disimpan, dan server hanya menerima ciphertext.
+async function encryptNote(title, content, password) {
+    const encoder = new TextEncoder();
+    const salt = crypto.getRandomValues(new Uint8Array(16));
+    const iv = crypto.getRandomValues(new Uint8Array(12));
+    const keyMaterial = await crypto.subtle.importKey(
+        'raw',
+        encoder.encode(password),
+        'PBKDF2',
+        false,
+        ['deriveKey']
+    );
+    const key = await crypto.subtle.deriveKey(
+        { name: 'PBKDF2', salt, iterations: 210000, hash: 'SHA-256' },
+        keyMaterial,
+        { name: 'AES-GCM', length: 256 },
+        false,
+        ['encrypt']
+    );
+    const plaintext = encoder.encode(JSON.stringify({ title, content }));
+    const ciphertext = new Uint8Array(
+        await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, plaintext)
+    );
+    return 'ENC1:' + JSON.stringify({
+        v: 1,
+        salt: bytesToBase64(salt),
+        iv: bytesToBase64(iv),
+        data: bytesToBase64(ciphertext)
+    });
 }
 
 document.getElementById('saveBtn').addEventListener('click', async () => {
-    const title = document.getElementById('title').value;
+    const title = document.getElementById('title').value.trim();
     const content = document.getElementById('content').value;
     const password = document.getElementById('password').value || null;
 
-    if (!title || !content) {
+    if (!title || !content.trim()) {
         alert('Judul dan isi catatan tidak boleh kosong!');
         return;
     }
@@ -19,35 +65,45 @@ document.getElementById('saveBtn').addEventListener('click', async () => {
     btn.disabled = true;
     btn.innerText = 'Menyimpan...';
 
-    const token = generateToken();
+    try {
+        const token = generateToken();
+        const storedContent = password
+            ? await encryptNote(title, content, password)
+            : content;
+        const storedTitle = password ? 'Catatan terenkripsi' : title;
 
-    // Insert ke Supabase
-    const { error } = await supabase
-        .from('notes')
-        .insert([{ token, title, content, password }]);
+        const { error } = await supabase
+            .from('notes')
+            .insert([{ token, title: storedTitle, content: storedContent, password: null }]);
 
-    btn.disabled = false;
-    btn.innerText = 'Simpan & Dapatkan Link';
+        if (error) throw error;
 
-    if (error) {
-        console.error(error);
-        alert('Gagal menyimpan catatan: ' + error.message);
-    } else {
-        // Tampilkan link
-        const shareUrl = `${window.location.origin}/view.html?token=${token}`;
+        const shareUrl = new URL(
+            `view.html?token=${encodeURIComponent(token)}`,
+            window.location.href
+        ).href;
         document.getElementById('resultBox').classList.remove('hidden');
         document.getElementById('shareLink').value = shareUrl;
-        
-        // Bersihkan form
+
         document.getElementById('title').value = '';
         document.getElementById('content').value = '';
         document.getElementById('password').value = '';
+    } catch (error) {
+        console.error(error);
+        alert('Gagal menyimpan catatan: ' + error.message);
+    } finally {
+        btn.disabled = false;
+        btn.innerText = 'Simpan & Dapatkan Link';
     }
 });
 
-document.getElementById('copyBtn').addEventListener('click', () => {
+document.getElementById('copyBtn').addEventListener('click', async () => {
     const linkInput = document.getElementById('shareLink');
     linkInput.select();
-    document.execCommand('copy');
+    try {
+        await navigator.clipboard.writeText(linkInput.value);
+    } catch (e) {
+        document.execCommand('copy');
+    }
     alert('Link berhasil disalin!');
 });

@@ -329,7 +329,7 @@
         &copy; 2025 FStore Official
       </p>
       <p class="text-[10px] text-zinc-700 mt-1">
-        Client-side 2FA · Data tersimpan lokal
+        Client-side 2FA · Secret tidak disimpan di perangkat
       </p>
     </footer>
   </main>
@@ -614,7 +614,8 @@
 
     const RING_CIRCUMFERENCE = 2 * Math.PI * 46;
 
-    function saveSecret(secret) { try { localStorage.setItem('wap_secret', secret); } catch (e) {} }
+    // Secret hanya disimpan di memori halaman, tidak di localStorage.
+    function removeStoredSecret() { try { localStorage.removeItem('wap_secret'); } catch (e) {} }
 
     function validateSecret(secret) {
       if (!secret) {
@@ -691,14 +692,14 @@
       if (!secret) { showToast("⚠️ Masukkan Secret Key terlebih dahulu"); return; }
       if (!isValidBase32(secret)) { showToast("⚠️ Secret Key tidak valid"); return; }
 
-      const url = `${window.location.origin}${window.location.pathname}?key=${encodeURIComponent(secret)}`;
+      const url = `${window.location.origin}${window.location.pathname}#key=${encodeURIComponent(secret)}`;
       const ok = await copyToClipboard(url);
-      showToast(ok ? "✅ Link berhasil disalin" : "❌ Gagal menyalin link", ok ? 2500 : 4500);
+      showToast(ok ? "✅ Link disalin. Jaga link ini: link berisi secret key Anda." : "❌ Gagal menyalin link", ok ? 5000 : 4500);
     }
 
     function clearSecret() {
       secretInput.value = '';
-      saveSecret('');
+      removeStoredSecret();
       validateSecret('');
       resetTotpCache();
       updateCode();
@@ -817,19 +818,17 @@
         showToast("⚠️ Halaman harus via HTTPS agar kode 2FA bisa dibuat", 6000);
       }
 
-      const params = new URLSearchParams(window.location.search);
-      const urlKey = params.get('key');
-      let storedKey = null;
-      try { storedKey = localStorage.getItem('wap_secret'); } catch (e) {}
+      // Hapus secret lama yang mungkin tersimpan oleh versi sebelumnya.
+      removeStoredSecret();
+
+      const hashParams = new URLSearchParams(window.location.hash.replace(/^#/, ''));
+      const queryParams = new URLSearchParams(window.location.search);
+      const urlKey = hashParams.get('key') || queryParams.get('key');
 
       if (urlKey) {
-        const rawKey = normalizeSecret(urlKey);
-        secretInput.value = rawKey;
-        saveSecret(rawKey);
+        secretInput.value = normalizeSecret(urlKey);
         resetTotpCache();
         window.history.replaceState({}, document.title, window.location.pathname);
-      } else if (storedKey) {
-        secretInput.value = storedKey;
       }
 
       updateCode();
@@ -837,7 +836,6 @@
 
       secretInput.addEventListener('input', () => {
         const secret = secretInput.value.trim();
-        saveSecret(secret);
         validateSecret(secret);
         resetTotpCache();
         updateCode();
@@ -849,7 +847,6 @@
         e.preventDefault();
         const normalized = normalizeSecret(text);
         secretInput.value = normalized;
-        saveSecret(normalized);
         validateSecret(normalized);
         resetTotpCache();
         updateCode();
