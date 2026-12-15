@@ -249,6 +249,8 @@
     </main>
 
     <script>
+        // PERINGATAN: kunci di frontend selalu dapat dilihat pengunjung.
+        // Jika kunci ini rahasia/berbayar, rotasi kunci dan pindahkan panggilan API ke backend.
         const API_KEY = 'lapannoldua';
         const DOMAINS_API = `https://citayam.com/api/domains/${API_KEY}`;
         const MESSAGES_API_BASE = `https://citayam.com/api/messages/`;
@@ -279,6 +281,12 @@
 
         const DOMAIN_CACHE_KEY = 'tm_domains_cache';
         const DOMAIN_CACHE_EXPIRY = 60 * 60 * 1000; // 1 jam
+
+        function escapeHtml(value) {
+            return String(value ?? '').replace(/[&<>"']/g, (c) => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            }[c]));
+        }
 
         function showToast(message, type = 'info', duration = 3000) {
             const toast = document.getElementById('toast');
@@ -498,9 +506,8 @@
             if (!content) {
                 const html = msg.html || msg.content || '';
                 if (html) {
-                    const tempDiv = document.createElement('div');
-                    tempDiv.innerHTML = html;
-                    content = tempDiv.textContent || tempDiv.innerText || '';
+                    const parsed = new DOMParser().parseFromString(String(html), 'text/html');
+                    content = parsed.body ? (parsed.body.textContent || '') : '';
                 }
             }
             return content.replace(/\s+/g, ' ').trim();
@@ -595,14 +602,8 @@
 
             // Ambil dari API
             try {
-                const proxyUrl = 'https://api.allorigins.win/raw?url=' + encodeURIComponent(DOMAINS_API);
-                let response;
-                try {
-                    response = await fetch(DOMAINS_API);
-                    if (!response.ok) throw new Error("Direct error");
-                } catch (e) {
-                    response = await fetch(proxyUrl);
-                }
+                const response = await fetch(DOMAINS_API);
+                if (!response.ok) throw new Error("Direct error");
 
                 const data = await response.json();
                 let domains = Array.isArray(data) ? data : (data.domains || data.data || (data.result ? data.result : null));
@@ -678,15 +679,8 @@
 
             try {
                 const apiUrl = `${MESSAGES_API_BASE}${currentEmail}/${API_KEY}`;
-                const proxyUrl = 'https://api.allorigins.win/raw?url=' + encodeURIComponent(apiUrl);
-                
-                let response;
-                try {
-                    response = await fetch(apiUrl);
-                    if (!response.ok) throw new Error("Direct error");
-                } catch (e) {
-                    response = await fetch(proxyUrl);
-                }
+                const response = await fetch(apiUrl);
+                if (!response.ok) throw new Error("Direct error");
 
                 const data = await response.json();
                 let apiMessages = data.messages || data.data || data;
@@ -757,20 +751,21 @@
                 
                 msgDiv.innerHTML = `
                     <div class="w-10 h-10 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center font-bold shrink-0 mt-1">
-                        ${initial}
+                        ${escapeHtml(initial)}
                     </div>
                     <div class="min-w-0 flex-grow">
                         <div class="flex justify-between items-baseline mb-0.5">
-                            <h3 class="font-bold text-slate-800 truncate pr-2 group-hover:text-blue-600 transition-colors">${senderInfo.name}</h3>
-                            <span class="text-xs text-slate-500 whitespace-nowrap">${msg.date || msg.created_at || ''}</span>
+                            <h3 class="font-bold text-slate-800 truncate pr-2 group-hover:text-blue-600 transition-colors">${escapeHtml(senderInfo.name)}</h3>
+                            <span class="text-xs text-slate-500 whitespace-nowrap">${escapeHtml(msg.date || msg.created_at || '')}</span>
                         </div>
-                        <h4 class="font-semibold text-slate-700 text-sm truncate mb-1 word-wrap-fix">${msg.subject || '(Tanpa Subjek)'}</h4>
-                        <p class="text-slate-500 text-sm truncate">${bodyPreview || '...'}</p>
+                        <h4 class="font-semibold text-slate-700 text-sm truncate mb-1 word-wrap-fix">${escapeHtml(msg.subject || '(Tanpa Subjek)')}</h4>
+                        <p class="text-slate-500 text-sm truncate">${escapeHtml(bodyPreview || '...')}</p>
                     </div>
-                    <button class="delete-btn p-1 hover:bg-red-100 rounded-full transition-colors" onclick="deleteMessage('${msg.id}', event)" aria-label="Hapus pesan">
+                    <button type="button" class="delete-btn p-1 hover:bg-red-100 rounded-full transition-colors" aria-label="Hapus pesan">
                         <svg class="w-5 h-5 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
                     </button>
                 `;
+                msgDiv.querySelector('.delete-btn').addEventListener('click', (event) => deleteMessage(msg.id, event));
                 messageList.appendChild(msgDiv);
             });
         }
