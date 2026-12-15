@@ -3,7 +3,7 @@ const ASSETS = [
   './',
   './index.html',
   './manifest.json',
-  './logo.png'
+  'https://fstore.web.id/logo.png'
 ];
 
 // Install: cache semua aset inti

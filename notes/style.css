@@ -1,150 +1,54 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 
-:root {
-    --primary-color: #4f46e5;
-    --primary-hover: #4338ca;
-    --bg-color: #ffffff;
-    --text-main: #1f2937;
-    --text-muted: #6b7280;
-    --border-color: #e5e7eb;
-    --success-bg: #ecfdf5;
-    --success-text: #065f46;
-    --danger-text: #dc2626;
+*{box-sizing:border-box}:root{--navy:#0f2a44;--text:#243b53;--muted:#627d98;--line:#d9e2ec;--blue:#0969da}
+body{margin:0;background:#eef2f6;color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:15.5px;line-height:1.6}
+.site-header{position:sticky;top:0;z-index:40;background:#fff;border-bottom:1px solid var(--line)}
+.header-in{max-width:1160px;margin:auto;padding:11px 24px;display:flex;align-items:center;gap:28px;position:relative}
+.logo img{height:42px;width:auto;max-width:120px;object-fit:contain;display:block}
+.top-nav{margin-left:auto;display:flex;align-items:center;gap:23px;font-size:14px;font-weight:600}
+.top-nav a{color:#334e68;text-decoration:none}.top-nav a:hover,.top-nav a.active{color:var(--blue)}
+.top-nav .wa{background:#128c4a;color:#fff;padding:8px 14px;border-radius:7px;white-space:nowrap}
+#menu-btn{display:none;margin-left:auto;background:#fff;border:1px solid var(--line);border-radius:7px;padding:8px 14px;font-weight:700;color:var(--navy);cursor:pointer}
+#menu-panel{position:absolute;right:24px;top:calc(100% + 8px);width:260px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 20px 40px -24px rgba(15,42,68,.45);padding:8px;z-index:50}
+#menu-panel a{display:block;padding:12px 13px;border-radius:8px;color:var(--navy);font-weight:650;text-decoration:none}
+.wrap{max-width:760px;margin:auto;padding:30px 24px 54px}
+.container{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 20px 42px -34px rgba(15,42,68,.5);padding:28px;position:relative;animation:rise .45s ease}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.notes-icon{width:46px;height:46px;border-radius:11px;background:var(--navy);display:flex;align-items:center;justify-content:center;margin-bottom:15px}
+.notes-icon svg{width:24px;height:24px;stroke:#fff}
+.header h1{font-size:26px;color:var(--navy);letter-spacing:-.02em;margin:0 0 6px}
+.header p{color:var(--muted);margin:0 0 22px}
+.form-group{margin-bottom:15px}
+.form-group label{display:block;font-size:13px;font-weight:750;color:var(--navy);margin-bottom:7px}
+.form-group .hint{font-size:12.5px;color:var(--muted);margin:7px 0 0}
+input[type=text],input[type=password],textarea{width:100%;border:1px solid #bcccdc;border-radius:9px;background:#f8fafc;color:var(--navy);padding:13px 14px;font:inherit;font-size:15px}
+input:focus,textarea:focus{outline:3px solid rgba(9,105,218,.17);border-color:var(--blue);background:#fff}
+textarea{min-height:220px;resize:vertical;line-height:1.65}
+button.primary-btn{width:100%;min-height:54px;background:var(--blue);color:#fff;border:0;border-radius:9px;font:inherit;font-weight:800;font-size:15.5px;cursor:pointer;transition:transform .12s,background .18s}
+button.primary-btn:hover{background:#075dbd}button.primary-btn:active{transform:scale(.99)}
+button.primary-btn:disabled{background:#9fb3c8;cursor:not-allowed}
+.fullscreen-btn{position:absolute;top:22px;right:22px;width:42px;height:42px;border-radius:9px;background:#fff;border:1px solid var(--line);color:var(--navy);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.fullscreen-btn:hover{border-color:var(--blue);color:var(--blue)}
+.hidden{display:none!important}
+.success-box{margin-top:18px;background:#ecfdf3;border:1px solid #abe6c5;border-radius:11px;padding:16px}
+.success-box p{color:#067647;font-weight:750;margin:0}
+.link-wrapper{display:flex;gap:9px;margin-top:11px}
+.link-wrapper input{background:#fff}
+.link-wrapper button{flex:none;padding:0 20px;background:var(--navy);color:#fff;border:0;border-radius:8px;font-weight:800;cursor:pointer}
+.note-title{font-size:27px;color:var(--navy);letter-spacing:-.02em;margin:0 0 16px;overflow-wrap:break-word}
+.note-content{font-size:16px;line-height:1.75;color:#334e68;white-space:pre-wrap;overflow-wrap:break-word}
+.error-text{color:#c81e1e;margin-top:11px;text-align:center;font-weight:650}
+.back-link{display:inline-flex;margin-top:24px;color:var(--blue);font-weight:750;text-decoration:none}
+.lock-icon{width:56px;height:56px;border-radius:14px;background:#f0f7ff;border:1px solid #c7def7;display:flex;align-items:center;justify-content:center;margin:0 auto 16px}
+.lock-icon svg{width:28px;height:28px;stroke:var(--blue)}
+footer{background:#fff;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+.footer-in{max-width:1160px;margin:auto;padding:22px 24px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 28px}
+footer a{color:#486581;text-decoration:none;margin-right:16px}
+@media(max-width:920px){.top-nav{gap:15px;font-size:13px}.top-nav .wa{padding:8px 10px}}
+@media(max-width:680px){
+ .header-in{padding:9px 14px}.logo img{height:34px;max-width:105px}.top-nav{display:none}#menu-btn{display:block}
+ #menu-panel{right:12px;left:12px;width:auto}
+ .wrap{padding:18px 12px 40px}.container{padding:22px 18px}.header h1{font-size:23px}
+ textarea{min-height:190px}.link-wrapper{display:block}.link-wrapper button{width:100%;min-height:48px;margin-top:9px}
+ .fullscreen-btn{top:16px;right:16px}.footer-in{padding:18px 16px}
 }
-
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-    font-family: 'Inter', sans-serif;
-}
-
-/* Kunci Layar Penuh */
-body {
-    background-color: var(--bg-color);
-    color: var(--text-main);
-    width: 100vw;
-    height: 100dvh; /* Dynamic Viewport: pas dengan layar HP */
-    overflow-x: hidden;
-    display: flex;
-    justify-content: center;
-}
-
-/* Menghilangkan mode 'kartu', container memenuhi layar */
-.container {
-    width: 100%;
-    max-width: 800px;
-    height: 100%;
-    padding: 60px 20px 20px 20px; /* Padding atas lebih besar untuk tombol fullscreen */
-    display: flex;
-    flex-direction: column;
-}
-
-.header {
-    margin-bottom: 20px;
-}
-
-.header h1 {
-    font-size: 1.5rem;
-    font-weight: 700;
-}
-
-.header p {
-    font-size: 0.9rem;
-    color: var(--text-muted);
-}
-
-.form-group {
-    margin-bottom: 15px;
-}
-
-.form-group label {
-    display: block;
-    font-size: 0.85rem;
-    font-weight: 600;
-    margin-bottom: 6px;
-}
-
-input[type="text"], 
-input[type="password"], 
-textarea {
-    width: 100%;
-    padding: 14px;
-    border: 1px solid var(--border-color);
-    border-radius: 8px;
-    font-size: 1rem;
-    background-color: #f9fafb;
-    transition: 0.2s ease;
-}
-
-input:focus, textarea:focus {
-    outline: none;
-    border-color: var(--primary-color);
-    background-color: #fff;
-    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
-}
-
-/* Membuat area ketik otomatis mengisi sisa ruang layar kosong */
-.form-group-textarea {
-    flex: 1; /* Mengisi sisa ruang */
-    display: flex;
-    flex-direction: column;
-}
-
-textarea {
-    flex: 1; 
-    resize: none; /* Hilangkan garis tarik di pojok */
-    min-height: 150px;
-}
-
-button.primary-btn {
-    width: 100%;
-    padding: 16px;
-    background-color: var(--primary-color);
-    color: white;
-    border: none;
-    border-radius: 8px;
-    font-size: 1.05rem;
-    font-weight: 600;
-    cursor: pointer;
-    margin-top: auto; /* Mendorong tombol ke paling bawah */
-}
-
-button.primary-btn:hover { background-color: var(--primary-hover); }
-button.primary-btn:disabled { background-color: #9ca3af; cursor: not-allowed; }
-
-/* Tombol Fullscreen di Pojok Kanan Atas */
-.fullscreen-btn {
-    position: fixed;
-    top: 15px;
-    right: 15px;
-    width: 45px;
-    height: 45px;
-    border-radius: 50%;
-    background-color: #f3f4f6;
-    border: none;
-    cursor: pointer;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    color: var(--text-main);
-    z-index: 1000;
-    transition: 0.2s;
-}
-
-.fullscreen-btn:hover {
-    background-color: #e5e7eb;
-}
-
-/* Hasil Link & Alert */
-.hidden { display: none !important; }
-.success-box { margin-top: 15px; padding: 15px; background-color: var(--success-bg); border-radius: 8px; text-align: center; }
-.link-wrapper { display: flex; gap: 8px; margin-top: 10px; }
-.link-wrapper input { margin: 0; background: #fff; }
-.link-wrapper button { padding: 0 15px; background: var(--primary-color); color: white; border: none; border-radius: 8px; font-weight: bold; }
-
-/* Tampilan Baca (View) */
-.note-title { font-size: 1.8rem; font-weight: 700; margin-bottom: 15px; }
-.note-content { font-size: 1.05rem; line-height: 1.7; color: #374151; white-space: pre-wrap; flex: 1; overflow-y: auto; padding-bottom: 20px;}
-.error-text { color: var(--danger-text); margin-top: 10px; text-align: center; font-weight: 500; }
-.back-link { display: block; text-align: center; margin-top: 20px; color: var(--text-muted); text-decoration: none; padding: 15px 0;}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}

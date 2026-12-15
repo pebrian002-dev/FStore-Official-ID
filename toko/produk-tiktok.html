@@ -1,77 +1,30 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Produk TikTok - F-Store Official</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <style>
-        html { scroll-behavior: smooth; }
-        body { font-family: 'Inter', sans-serif; background-color: #0f172a; color: #cbd5e1; }
-        .product-card { transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out; }
-        .product-card:hover { transform: translateY(-5px); box-shadow: 0 10px 15px -3px rgba(56, 189, 248, 0.1), 0 4px 6px -2px rgba(56, 189, 248, 0.05); }
-        .section-title { font-size: 1.875rem; font-weight: 700; color: #ffffff; margin-bottom: 1.5rem; }
-        .animated-illustration-container { background-color: #1e293b; border: 1px solid #334155; border-radius: 0.75rem; padding: 2rem; text-align: center; margin-top: 2rem; }
-        .floating { animation: float 6s ease-in-out infinite; }
-        @keyframes float { 0% { transform: translateY(0px); } 50% { transform: translateY(-10px); } 100% { transform: translateY(0px); } }
-    </style>
-</head>
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Pilihan produk TikTok di FStore Official dengan harga jelas dan garansi login pertama."><title>Produk TikTok - FStore Official</title>
+<link rel="icon" type="image/png" href="https://fstore.web.id/logo.png"><link rel="stylesheet" href="../assets/toko.css"></head>
 <body>
-    <header class="bg-slate-800/50 backdrop-blur-lg sticky top-0 z-50 border-b border-slate-700">
-        <nav class="container mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-20">
-                <div class="flex items-center">
-                    <a href="index.html" class="flex items-center">
-                        <img src="LOGO.png" alt="F-Store Official Logo" class="h-16 w-auto">
-                    </a>
-                </div>
-                <div class="hidden md:block">
-                    <div class="flex items-center space-x-4">
-                        <a href="index.html" class="text-gray-300 hover:text-white px-3 py-2 rounded-md text-sm font-medium">Beranda</a>
-                        <a href="index.html#jelajahi" class="text-gray-300 hover:text-white px-3 py-2 rounded-md text-sm font-medium">Produk</a>
-                        <a href="index.html#cara-order" class="text-gray-300 hover:text-white px-3 py-2 rounded-md text-sm font-medium">Cara Order</a>
-                        <a href="index.html#tentang-kami" class="text-gray-300 hover:text-white px-3 py-2 rounded-md text-sm font-medium">Tentang Kami</a>
-                    </div>
-                </div>
-                <div class="md:hidden">
-                    <button id="mobile-menu-button" class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-white hover:bg-slate-700 focus:outline-none"><i data-lucide="menu" class="block h-6 w-6"></i></button>
-                </div>
-            </div>
-        </nav>
-        <div class="md:hidden hidden" id="mobile-menu">
-            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
-                <a href="index.html" class="text-gray-300 hover:bg-slate-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Beranda</a>
-                <a href="index.html#jelajahi" class="text-gray-300 hover:bg-slate-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Produk</a>
-                <a href="index.html#cara-order" class="text-gray-300 hover:bg-slate-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Cara Order</a>
-                <a href="index.html#tentang-kami" class="text-gray-300 hover:bg-slate-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Tentang Kami</a>
-            </div>
-        </div>
-    </header>
-
-    <main class="container mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <a href="index.html#jelajahi" class="flex items-center gap-2 mb-6 text-sky-400 hover:text-sky-300 font-semibold"><i data-lucide="arrow-left"></i>Kembali ke Kategori</a>
-        <h2 class="section-title">Pilihan Produk TikTok</h2>
-        <div class="grid grid-cols-2 xl:grid-cols-3 gap-4 md:gap-6">
-            <div class="bg-slate-800 rounded-xl border border-slate-700 overflow-hidden flex flex-col product-card"><div class="p-4 md:p-5"><h3 class="font-bold text-base md:text-lg text-white">Akun TikTok Fresh</h3><p class="text-slate-400 text-xs md:text-sm mt-1">Akun TikTok baru tanpa follower, dibuat saat ada pesanan.</p></div><div class="bg-slate-800/50 px-4 md:px-5 py-3 mt-auto border-t border-slate-700 text-center"><p class="font-bold text-base md:text-lg text-sky-400">Rp 1.999</p></div><a href="https://wa.me/6285133334542?text=Halo%20F-Store%20Official,%20saya%20mau%20order%20produk:%20Akun%20TikTok%20Fresh%20dengan%20harga%20Rp%201.999.%20Mohon%20info%20selanjutnya." target="_blank" class="w-full block text-center bg-slate-700 hover:bg-sky-500 text-white font-bold py-3 transition-colors text-sm">Order Sekarang</a></div>
-        </div>
-        <div class="animated-illustration-container"><svg class="w-48 h-auto mx-auto floating" viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg"><g transform="translate(10 10)"><path d="M50,130 C20,130 20,80 50,80 L130,80 C160,80 160,130 130,130 Z" fill="#334155"/><rect x="40" y="20" width="100" height="100" rx="20" fill="#1e293b" stroke="#475569" stroke-width="4"/><path d="M60 50 L120 50 M60 70 L120 70 M60 90 L100 90" stroke="#475569" stroke-width="6" stroke-linecap="round"/><circle cx="140" cy="40" r="20" fill="#22c55e"/><path d="M132 40 L138 46 L148 36" stroke="white" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g></svg><h3 class="text-xl font-bold text-white mt-4">Tidak Menemukan yang Anda Cari?</h3><p class="text-slate-400 mt-2 mb-4">Kami menyediakan produk kustom sesuai kebutuhan Anda. Hubungi kami untuk diskusi lebih lanjut.</p><a href="https://wa.me/6285133334542?text=Halo%20F-Store%20Official,%20saya%20ingin%20bertanya%20tentang%20produk%20kustom." target="_blank" class="bg-sky-500 hover:bg-sky-600 text-white font-bold py-2 px-5 rounded-lg transition-colors">Hubungi Kami</a></div>
-    </main>
-
-    <footer class="bg-slate-800 border-t border-slate-700">
-        <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-8 text-center text-slate-400">
-            <p>&copy; 2024 F-Store Official. Semua Hak Cipta Dilindungi.</p>
-        </div>
-    </footer>
-
-    <script>
-        lucide.createIcons();
-        document.getElementById('mobile-menu-button').addEventListener('click', () => {
-            document.getElementById('mobile-menu').classList.toggle('hidden');
-        });
-    </script>
-</body>
-</html>
+<header class="header"><div class="header-in">
+<a class="logo" href="../" aria-label="FStore Official - Beranda"><img src="https://fstore.web.id/logo.png" alt="FStore Official"></a>
+<button id="menu-btn" type="button">Menu</button>
+<nav class="nav"><a href="../">Garansi</a><a class="active" href="./">Toko</a><a href="../mail/">Mail</a><a href="../2fa/">2FA</a><a href="../decode/">Decoder</a><a href="../notes/">Notes</a>
+<a class="wa" href="https://wa.me/6285133334542" target="_blank" rel="noopener noreferrer">WhatsApp Admin</a></nav>
+</div></header>
+<main class="wrap">
+<div class="path"><a href="../">Beranda</a> › <a href="./">Toko</a> › TikTok</div>
+<div class="page-title"><span class="tile" style="background:#111827">♪</span><div><h1>Produk TikTok</h1><p>Akun fresh untuk mulai membuat konten. Harga tertera, order langsung ke admin.</p></div></div>
+<div class="products"><article class="product" style="animation-delay:0ms"><div class="product-main">
+<span class="badge">Garansi login pertama</span><h2>Akun TikTok Fresh</h2><p>Akun TikTok baru tanpa follower, dibuat saat ada pesanan.</p></div>
+<div class="product-buy"><span class="price"><small>Harga</small><b>Rp 1.999</b></span><br>
+<a class="btn btn-green" href="https://wa.me/6285133334542?text=Halo%20F-Store%20Official%2C%20saya%20mau%20order%20produk%3A%20Akun%20TikTok%20Fresh%20dengan%20harga%20Rp%201.999.%20Mohon%20info%20selanjutnya." target="_blank" rel="noopener noreferrer">Order via WhatsApp</a></div></article></div>
+<div class="notice"><strong>Garansi login pertama 1×24 jam.</strong> Jika data login salah atau akun terkunci saat pertama diakses, segera hubungi admin dengan video screen recording. <a href="../" style="color:var(--blue);font-weight:700">Baca kebijakan garansi</a>.</div>
+<section class="help"><div><h2>Butuh pilihan lain?</h2><p>Sampaikan kebutuhan Anda, admin akan membantu mencarikan pilihan yang sesuai.</p></div>
+<a class="btn btn-green" href="https://wa.me/6285133334542?text=Halo%20F-Store%20Official%2C%20saya%20ingin%20bertanya%20tentang%20produk%20kustom." target="_blank" rel="noopener noreferrer">Chat Admin</a></section>
+<div class="section-head"><div><h2>Kategori lain</h2></div></div><div class="cats"><a href="produk-twitter.html">Twitter / X</a><a href="produk-instagram.html">Instagram</a><a href="produk-facebook.html">Facebook</a><a href="produk-threads.html">Threads</a><a href="produk-youtube.html">YouTube</a></div>
+</main>
+<footer><div class="footer-in"><div>&copy; 2026 FStore Official</div>
+<div><a href="../">Garansi</a><a href="./">Toko</a><a href="../mail/">Mail</a><a href="../2fa/">2FA</a><a href="../decode/">Decoder</a><a href="../notes/">Notes</a></div></div></footer>
+<div id="menu-overlay" class="hidden"><div id="menu-backdrop"></div><div id="menu-panel" role="dialog" aria-label="Menu FStore">
+<a href="../">Kebijakan Garansi</a><a href="./">Toko FStore</a><a href="../mail/">FStore Mail</a><a href="../2fa/">2FA Authenticator</a><a href="../decode/">QR Decoder</a><a href="../notes/">Notes</a>
+<a href="https://wa.me/6285133334542" target="_blank" rel="noopener noreferrer">WhatsApp Admin</a>
+<a href="https://x.com/F_StoreOfficial" target="_blank" rel="noopener noreferrer">Twitter / X</a></div></div>
+<script src="../assets/toko.js" defer></script></body></html>
