@@ -3,139 +3,114 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kebijakan Garansi | FStore Official</title>
-<meta name="description" content="Ketentuan garansi akun FStore Official: masa garansi 1x24 jam, syarat klaim, pengecualian, dan cara menghubungi admin.">
+<title>Kebijakan Garansi - FStore Official</title>
+<meta name="description" content="Ketentuan garansi akun FStore Official, syarat klaim, dan pengecualian garansi.">
 <link rel="canonical" href="https://fstore.web.id/">
 <link rel="icon" href="logo.png">
-<link rel="stylesheet" href="assets/fstore.css">
 <style>
-  :root{--ink:#172b4d;--muted:#5e6c84;--line:#dfe1e6;--blue:#0052cc;--bg:#f4f5f7;--green:#067647}
-  body{background:var(--bg)!important;color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
-  .topbar{background:#fff;border-bottom:1px solid var(--line)}
-  .topbar-inner{max-width:1120px;margin:auto;padding:14px 20px;display:flex;align-items:center;gap:28px}
-  .brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-weight:800;letter-spacing:-.02em}
-  .brand img{width:38px;height:38px;object-fit:contain}
-  .brand small{display:block;color:var(--muted);font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
-  .nav{margin-left:auto;display:flex;align-items:center;gap:22px;font-size:14px;font-weight:600}
-  .nav a{color:#344563;text-decoration:none}.nav a:hover{color:var(--blue)}
-  .wa-btn{background:var(--green);color:#fff!important;padding:9px 14px;border-radius:6px}
-  .wrap{max-width:1120px;margin:auto;padding:28px 20px 56px}
-  .crumb{font-size:13px;color:var(--muted);margin-bottom:18px}.crumb a{color:var(--blue);text-decoration:none}
-  .layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;align-items:start}
-  .doc{background:#fff;border:1px solid var(--line);border-radius:8px;padding:36px 40px}
-  .doc h1{font-size:34px;line-height:1.15;letter-spacing:-.03em;margin:0 0 10px}
-  .updated{color:var(--muted);font-size:14px;border-bottom:1px solid var(--line);padding-bottom:20px;margin-bottom:24px}
-  .lead{font-size:16px;line-height:1.75;color:#344563;margin:0 0 26px}
-  .notice{border-left:4px solid var(--blue);background:#f4f8ff;padding:14px 16px;margin:0 0 30px;color:#253858;line-height:1.65;font-size:14px}
-  .doc h2{font-size:20px;letter-spacing:-.015em;margin:34px 0 12px}
-  .doc p,.doc li{color:#344563;line-height:1.75;font-size:15px}
-  .doc ul,.doc ol{padding-left:22px;margin:8px 0 16px}.doc li{margin:6px 0}
-  table{width:100%;border-collapse:collapse;margin:14px 0 8px;font-size:14px}
-  th,td{border:1px solid var(--line);padding:11px 12px;text-align:left;vertical-align:top;line-height:1.55}
-  th{background:#fafbfc;color:var(--ink);font-weight:700;width:34%}
-  td{color:#344563}
-  .side{position:sticky;top:20px;display:grid;gap:16px}
-  .box{background:#fff;border:1px solid var(--line);border-radius:8px;padding:18px}
-  .box h3{font-size:14px;margin:0 0 12px}
-  .toc{list-style:none;padding:0;margin:0;display:grid;gap:9px}
-  .toc a{color:#42526e;text-decoration:none;font-size:14px}.toc a:hover{color:var(--blue);text-decoration:underline}
-  .service a{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #eef0f3;color:var(--ink);text-decoration:none;font-size:14px;font-weight:600}
-  .service a:last-child{border-bottom:0}.service span{color:var(--muted);font-weight:500}
-  .contact p{margin:0 0 14px;color:var(--muted);font-size:14px;line-height:1.65}
-  .contact a{display:block;text-align:center;background:var(--green);color:#fff;text-decoration:none;font-weight:700;padding:11px 14px;border-radius:6px}
-  .contact .number{display:block;text-align:center;margin-top:10px;color:var(--muted);font-size:13px}
-  footer{border-top:1px solid var(--line);background:#fff}
-  .footer-inner{max-width:1120px;margin:auto;padding:22px 20px;display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;color:var(--muted);font-size:13px}
-  .footer-inner a{color:#42526e;text-decoration:none;margin-right:16px}
-  @media(max-width:860px){.nav a:not(.wa-btn){display:none}.layout{grid-template-columns:1fr}.side{position:static}.doc{padding:26px 20px}.doc h1{font-size:28px}th,td{display:block;width:auto}th{border-bottom:0}td{border-top:0}}
+  *{box-sizing:border-box}
+  body{margin:0;background:#fff;color:#222;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.65}
+  a{color:#0b57d0}
+  .header{border-bottom:1px solid #ddd}
+  .header-in{max-width:920px;margin:auto;padding:16px 20px 12px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+  .logo{display:flex;align-items:center;gap:10px;color:#111;text-decoration:none}
+  .logo img{width:44px;height:44px;object-fit:contain}
+  .logo b{font-size:20px;display:block;line-height:1.1}
+  .logo span{font-size:12px;color:#666}
+  .admin{color:#137333;font-weight:bold;text-decoration:none;white-space:nowrap}
+  .menu{border-top:1px solid #eee;background:#fafafa}
+  .menu-in{max-width:920px;margin:auto;padding:9px 20px;display:flex;flex-wrap:wrap;gap:8px 22px;font-size:14px}
+  .menu a{color:#333;text-decoration:none}.menu a:hover{text-decoration:underline}
+  .menu .active{font-weight:bold;color:#0b57d0}
+  main{max-width:920px;margin:auto;padding:34px 20px 54px}
+  .path{font-size:13px;color:#666;margin-bottom:22px}
+  h1{font-size:30px;line-height:1.25;margin:0 0 8px;color:#111}
+  .date{color:#666;font-size:13px;padding-bottom:18px;border-bottom:1px solid #ddd;margin-bottom:24px}
+  h2{font-size:19px;margin:32px 0 10px;color:#111}
+  p{margin:0 0 14px}
+  ul,ol{margin:8px 0 16px;padding-left:24px}
+  li{margin:5px 0}
+  .note{background:#fff8e1;border:1px solid #f0d48a;padding:13px 15px;margin:22px 0}
+  .claim{border-top:1px solid #ddd;margin-top:36px;padding-top:22px}
+  .claim a.btn{display:inline-block;background:#128c4a;color:#fff;text-decoration:none;font-weight:bold;padding:10px 16px;border-radius:4px;margin-top:6px}
+  footer{border-top:1px solid #ddd;background:#fafafa;color:#666;font-size:13px}
+  .footer-in{max-width:920px;margin:auto;padding:18px 20px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px}
+  footer a{color:#444;text-decoration:none;margin-right:14px}
+  @media(max-width:640px){.header-in{align-items:flex-start}.logo b{font-size:18px}.admin{font-size:14px}main{padding-top:26px}h1{font-size:26px}}
 </style>
 </head>
 <body>
-<header class="topbar">
-  <div class="topbar-inner">
-    <a class="brand" href="./"><img src="logo.png" alt="Logo FStore"><span>FStore Official<small>Toko akun &amp; tools digital</small></span></a>
-    <nav class="nav" aria-label="Navigasi utama">
-      <a href="toko/">Toko</a><a href="mail/">Mail</a><a href="2fa/">2FA</a><a href="decode/">Decoder</a><a href="notes/">Notes</a>
-      <a class="wa-btn" href="https://wa.me/6285133334542" target="_blank" rel="noopener noreferrer">Hubungi Admin</a>
-    </nav>
+<header class="header">
+  <div class="header-in">
+    <a class="logo" href="./"><img src="logo.png" alt="FStore Official"><span><b>FStore Official</b><span>Toko akun dan tools digital</span></span></a>
+    <a class="admin" href="https://wa.me/6285133334542" target="_blank" rel="noopener noreferrer">WhatsApp Admin</a>
   </div>
+  <nav class="menu" aria-label="Menu FStore">
+    <div class="menu-in">
+      <a class="active" href="./">Kebijakan Garansi</a>
+      <a href="toko/">Toko FStore</a>
+      <a href="mail/">FStore Mail</a>
+      <a href="2fa/">2FA</a>
+      <a href="decode/">QR Decoder</a>
+      <a href="notes/">Notes</a>
+      <a href="https://x.com/F_StoreOfficial" target="_blank" rel="noopener noreferrer">Twitter/X</a>
+    </div>
+  </nav>
 </header>
 
-<main class="wrap">
-  <div class="crumb"><a href="./">Beranda</a> &nbsp;/&nbsp; Kebijakan Garansi</div>
-  <div class="layout">
-    <article class="doc">
-      <h1>Kebijakan Garansi</h1>
-      <div class="updated">Berlaku mulai 16 Februari 2026 · FStore Official</div>
-      <p class="lead">Halaman ini menjelaskan garansi untuk akun Twitter, Instagram, dan media sosial lain yang dibeli dari FStore Official. Mohon dibaca sebelum melakukan transaksi agar proses klaim tidak terhambat.</p>
-      <div class="notice"><strong>Ringkasnya:</strong> garansi berlaku 1×24 jam untuk login pertama setelah akun dikirim. Jika ada masalah, jangan mengubah data akun terlebih dahulu. Rekam proses login sampai error muncul, lalu kirimkan ke admin.</div>
+<main>
+  <div class="path">Beranda &rsaquo; Kebijakan Garansi</div>
+  <h1>Kebijakan Garansi</h1>
+  <div class="date">Terakhir diperbarui: 16 Februari 2026</div>
 
-      <h2 id="cakupan">1. Masa dan cakupan garansi</h2>
-      <p>Garansi hanya berlaku untuk akses pertama setelah data akun diterima pembeli.</p>
-      <table>
-        <tr><th>Masa garansi</th><td>1×24 jam sejak akun dikirim, khusus login pertama.</td></tr>
-        <tr><th>Data login salah</th><td>Username, email, atau password tidak dapat digunakan sejak pertama kali dicoba.</td></tr>
-        <tr><th>Akun terkunci</th><td>Akun berstatus locked saat pertama kali diakses pembeli.</td></tr>
-        <tr><th>Kendala 2FA</th><td>Muncul permintaan kode 2FA, tetapi kode cadangan tidak diberikan oleh penjual.</td></tr>
-      </table>
+  <p>Garansi ini berlaku untuk akun Twitter, Instagram, dan media sosial lain yang dibeli dari FStore Official. Mohon baca ketentuan berikut sebelum melakukan pembelian.</p>
 
-      <h2 id="klaim">2. Cara mengajukan klaim</h2>
-      <ol>
-        <li>Hubungi admin maksimal 1×24 jam sejak masalah ditemukan.</li>
-        <li>Sertakan video screen recording dari proses login sampai pesan error terlihat.</li>
-        <li>Jangan mengganti email, nomor HP, password, atau pengaturan 2FA sebelum admin memeriksa laporan.</li>
-        <li>Tunggu hasil pemeriksaan. Akun yang memenuhi syarat akan dibantu perbaikan atau penggantian sesuai stok dan kondisi akun.</li>
-      </ol>
+  <div class="note"><strong>Penting:</strong> garansi hanya berlaku 1x24 jam untuk login pertama setelah akun dikirim. Apabila terjadi kendala, jangan mengubah email, nomor HP, password, atau 2FA sebelum melapor ke admin.</div>
 
-      <h2 id="pengecualian">3. Yang tidak termasuk garansi</h2>
-      <ul>
-        <li>Akun dibatasi atau dinonaktifkan karena pelanggaran kebijakan platform, seperti spam, ujaran kebencian, atau konten ilegal.</li>
-        <li>Pembeli sudah mengubah data akun setelah menerimanya, termasuk mengganti email atau memasang 2FA.</li>
-        <li>Kesalahan pribadi, misalnya lupa password setelah akun berhasil digunakan.</li>
-        <li>Akun dihubungkan ke aplikasi pihak ketiga yang tidak aman.</li>
-        <li>Gangguan massal dari Twitter, Instagram, atau platform terkait.</li>
-        <li>Klaim diajukan melewati batas waktu atau tanpa bukti video yang diminta.</li>
-      </ul>
+  <h2>1. Ketentuan garansi</h2>
+  <p>Pembeli dapat mengajukan klaim apabila mengalami salah satu kendala berikut pada saat pertama kali login:</p>
+  <ul>
+    <li>data login yang diberikan salah atau tidak dapat digunakan;</li>
+    <li>akun terkunci (<em>locked</em>) saat pertama kali diakses;</li>
+    <li>muncul permintaan kode 2FA, tetapi kode cadangan tidak diberikan oleh penjual.</li>
+  </ul>
+  <p>Garansi tidak berlaku setelah akun berhasil digunakan dan kemudian mengalami kendala akibat pemakaian pembeli.</p>
 
-      <h2 id="sanksi">4. Klaim palsu dan persetujuan</h2>
-      <p>Klaim palsu atau rekayasa bukti akan berakibat pemblokiran permanen dan blacklist dari FStore Official. Pembeli yang mengikuti prosedur dan kooperatif selama pemeriksaan akan dibantu sampai masalah selesai sesuai ketentuan di atas.</p>
-      <p>Dengan melakukan transaksi, pembeli dianggap telah membaca dan menyetujui kebijakan garansi ini.</p>
-    </article>
+  <h2>2. Syarat klaim</h2>
+  <ol>
+    <li>Laporan dikirim maksimal 1x24 jam sejak kendala ditemukan.</li>
+    <li>Pembeli wajib menyertakan video <em>screen recording</em> dari proses login sampai pesan error muncul.</li>
+    <li>Data akun tidak boleh diubah sebelum admin selesai memeriksa laporan.</li>
+    <li>Admin akan memeriksa bukti klaim terlebih dahulu sebelum menentukan perbaikan atau penggantian akun.</li>
+  </ol>
 
-    <aside class="side">
-      <section class="box">
-        <h3>Isi halaman</h3>
-        <ul class="toc">
-          <li><a href="#cakupan">1. Masa dan cakupan garansi</a></li>
-          <li><a href="#klaim">2. Cara mengajukan klaim</a></li>
-          <li><a href="#pengecualian">3. Yang tidak termasuk garansi</a></li>
-          <li><a href="#sanksi">4. Klaim palsu dan persetujuan</a></li>
-        </ul>
-      </section>
-      <section class="box service">
-        <h3>Layanan FStore</h3>
-        <a href="toko/">Toko FStore <span>Lihat produk</span></a>
-        <a href="mail/">FStore Mail <span>Email sementara</span></a>
-        <a href="2fa/">2FA Authenticator <span>Buat kode</span></a>
-        <a href="decode/">QR Decoder <span>Buka alat</span></a>
-        <a href="notes/">Notes <span>Bagikan catatan</span></a>
-      </section>
-      <section class="box contact">
-        <h3>Perlu mengajukan klaim?</h3>
-        <p>Siapkan video screen recording dan detail pesanan sebelum menghubungi admin.</p>
-        <a href="https://wa.me/6285133334542" target="_blank" rel="noopener noreferrer">Chat WhatsApp Admin</a>
-        <span class="number">+62 851-3333-4542</span>
-      </section>
-    </aside>
-  </div>
+  <h2>3. Pengecualian</h2>
+  <p>Garansi tidak berlaku untuk hal-hal berikut:</p>
+  <ul>
+    <li>akun dibatasi atau dinonaktifkan karena melanggar kebijakan platform;</li>
+    <li>pembeli telah mengganti email, nomor HP, password, atau memasang 2FA;</li>
+    <li>pembeli lupa password setelah akun berhasil digunakan;</li>
+    <li>akun dihubungkan ke aplikasi pihak ketiga yang tidak aman;</li>
+    <li>gangguan massal dari Twitter, Instagram, atau platform terkait;</li>
+    <li>klaim diajukan melewati batas waktu atau tanpa video bukti.</li>
+  </ul>
+
+  <h2>4. Klaim palsu</h2>
+  <p>Klaim palsu atau rekayasa bukti akan mengakibatkan pemblokiran permanen dan <em>blacklist</em> dari FStore Official.</p>
+  <p>Dengan melakukan transaksi di FStore Official, pembeli dianggap menyetujui seluruh ketentuan garansi di halaman ini.</p>
+
+  <section class="claim">
+    <h2>Mengajukan klaim</h2>
+    <p>Siapkan video bukti dan detail pembelian, kemudian hubungi admin melalui WhatsApp di nomor <strong>+62 851-3333-4542</strong>.</p>
+    <a class="btn" href="https://wa.me/6285133334542" target="_blank" rel="noopener noreferrer">Chat Admin</a>
+  </section>
 </main>
 
 <footer>
-  <div class="footer-inner">
-    <div>© <span data-year>2026</span> FStore Official</div>
-    <div><a href="toko/">Toko</a><a href="mail/">Mail</a><a href="2fa/">2FA</a><a href="https://x.com/F_StoreOfficial" target="_blank" rel="noopener noreferrer">Twitter/X</a></div>
+  <div class="footer-in">
+    <div>&copy; 2026 FStore Official</div>
+    <div><a href="toko/">Toko</a><a href="mail/">Mail</a><a href="2fa/">2FA</a><a href="decode/">Decoder</a><a href="notes/">Notes</a></div>
   </div>
 </footer>
-<script src="assets/fstore.js"></script>
 </body>
 </html>
