@@ -86,7 +86,7 @@ async function fetchNote() {
     let data = null, error = null;
     try {
         const result = await Promise.race([
-            supabase.from('notes').select('token,title,content,password').eq('token', token).single(),
+            supabase.rpc('get_note', { p_token: token }).single(),
             new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), 10000))
         ]);
         data = result.data; error = result.error;

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FStore</title>
+<style>body{font-family:system-ui,sans-serif;background:#f6f8fb;color:#0a2540;display:flex;min-height:100vh;align-items:center;justify-content:center;margin:0;padding:24px;box-sizing:border-box}.box{background:#fff;border:1px solid #e3e8ef;border-radius:14px;padding:32px;max-width:420px;text-align:center}h1{font-size:20px;margin:0 0 8px}p{color:#425466;line-height:1.6;margin:0 0 16px}a{color:#635bff;font-weight:600;text-decoration:none}</style>
+</head>
+<body>
+<div class="box"><h1 id="t">Mengalihkan…</h1><p id="m">Sebentar, link pendek Anda sedang dibuka.</p><a href="/">Kembali ke FStore</a></div>
+<script type="module">
+import { supabase } from '/notes/supabase.js';
+const match = location.pathname.match(/^\/s\/([A-Za-z0-9_-]{4,16})\/?$/);
+if (match) {
+  try {
+    const { data, error } = await supabase.rpc('get_shortlink', { p_code: match[1] }).single();
+    if (!error && data && data.url && data.url.startsWith('https://fstore.web.id/')) {
+      location.replace(data.url);
+    } else { show404(); }
+  } catch (e) { show404(); }
+} else { show404(); }
+function show404() {
+  document.getElementById('t').textContent = 'Halaman tidak ditemukan';
+  document.getElementById('m').textContent = 'Link yang Anda buka tidak tersedia atau sudah tidak berlaku.';
+}
+</script>
+</body>
+</html>
