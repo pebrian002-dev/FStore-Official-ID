@@ -114,7 +114,7 @@ async function shortenUrl(longUrl) {
         const code = generateToken().slice(0, 6);
         try {
             const { error } = await withTimeout(
-                supabase.from('shortlinks').insert([{ code, url: longUrl }]), 8000);
+                supabase.from('shortlinks').insert([{ code, url: longUrl }]), 5000);
             if (!error) return new URL('../s/' + code, window.location.href).href;
         } catch (e) { return null; }
     }
@@ -154,8 +154,6 @@ $('saveBtn').addEventListener('click', async () => {
         btn.disabled = false;
         btn.innerText = 'Buat Link Catatan';
     }
-    const shortUrl = await shortenUrl(shareUrl);
-    if (shortUrl) shareUrl = shortUrl;
     $('resultBox').classList.remove('hidden');
     $('shareLink').value = shareUrl;
     $('openLink').href = shareUrl;
@@ -165,6 +163,13 @@ $('saveBtn').addEventListener('click', async () => {
         : (password ? 'Catatan terkunci password. Kirim passwordnya lewat jalur lain, jangan bersama link.' : 'Siapa pun yang punya link ini bisa membaca catatannya.');
     $('resultBox').scrollIntoView({ behavior: 'smooth', block: 'center' });
     localStorage.removeItem(draftKey);
+    // Perpendek otomatis di latar belakang, lalu ganti link yang tampil.
+    shortenUrl(shareUrl).then((shortUrl) => {
+        if (!shortUrl) return;
+        $('shareLink').value = shortUrl;
+        $('openLink').href = shortUrl;
+        $('waLink').href = 'https://wa.me/?text=' + encodeURIComponent(shortUrl);
+    });
 });
 
 $('copyBtn').addEventListener('click', async () => {
