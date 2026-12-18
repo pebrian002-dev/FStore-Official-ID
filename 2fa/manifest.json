@@ -11,19 +11,19 @@
   "lang": "id",
   "icons": [
     {
-      "src": "https://fstore.web.id/logo.png",
+      "src": "https://fstore.web.id/assets/logo-2fa.svg",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "https://fstore.web.id/logo.png",
+      "src": "https://fstore.web.id/assets/logo-2fa.svg",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "https://fstore.web.id/logo.png",
+      "src": "https://fstore.web.id/assets/logo-2fa.svg",
       "sizes": "any",
       "type": "image/png",
       "purpose": "maskable"

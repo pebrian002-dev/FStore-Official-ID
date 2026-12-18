@@ -3,7 +3,7 @@ const ASSETS = [
   './',
   './index.html',
   './manifest.json',
-  'https://fstore.web.id/logo.png'
+  'https://fstore.web.id/assets/logo-2fa.svg'
 ];
 
 // Install: cache semua aset inti

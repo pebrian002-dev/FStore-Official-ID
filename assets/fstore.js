@@ -26,7 +26,7 @@
   drawer.innerHTML = `
     <div class="fs-drawer-head">
       <div class="fs-drawer-brand">
-        <img src="https://fstore.web.id/logo.png" alt="Logo FStore">
+        <img src="https://fstore.web.id/assets/logo-mail.svg" alt="Logo FStore">
         <div><b>FStore Official</b><small>Tools digital & toko akun</small></div>
         <button class="fs-drawer-close" type="button" aria-label="Tutup menu">×</button>
       </div>
