@@ -297,7 +297,11 @@ footer a{color:#486581;text-decoration:none;margin-right:16px}
         // Daftar pesan: GET /api/v1/mail/list?recipient=<nama>
         // Isi pesan:    GET /api/v1/mail/getHtml?region=<region>&key=<key>
         const MAIL_DOMAIN = 'inboxkitten.com';
+        const MAIL_DOMAINS = ['inboxkitten.com', 'guerrillamailblock.com', 'grabmail.io', 'mixozia.com', 'linqmail.com'];
         const MAIL_API_BASE = 'https://inboxkitten.com/api/v1/mail';
+        const GUERRILLA_API = 'https://api.guerrillamail.com/ajax.php';
+        const GRABMAIL_API = 'https://grabmail.io/api/v1';
+        const GRABMAIL_DOMAINS = ['grabmail.io', 'mixozia.com', 'linqmail.com'];
 
         let currentEmail = '';
         let globalMessages = [];
@@ -500,15 +504,15 @@ footer a{color:#486581;text-decoration:none;margin-right:16px}
             const draftAlias = localStorage.getItem('tm_draft_alias');
 
             if (activeAlias && activeDomain) {
-                if (activeDomain !== MAIL_DOMAIN) {
-                    // Penyedia lama diganti InboxKitten: nama yang sama, domain baru.
-                    localStorage.setItem('tm_active_domain', MAIL_DOMAIN);
-                    showToast(`Domain email diperbarui menjadi @${MAIL_DOMAIN}.`, 'info', 4000);
+                const restoredDomain = MAIL_DOMAINS.includes(activeDomain) ? activeDomain : MAIL_DOMAIN;
+                if (activeDomain !== restoredDomain) {
+                    localStorage.setItem('tm_active_domain', restoredDomain);
+                    showToast(`Domain email diperbarui menjadi @${restoredDomain}.`, 'info', 4000);
                 }
                 if (true) {
-                    currentEmail = `${activeAlias}@${MAIL_DOMAIN}`;
+                    currentEmail = `${activeAlias}@${restoredDomain}`;
                     activeInput.value = activeAlias;
-                    activeSelect.value = MAIL_DOMAIN;
+                    activeSelect.value = restoredDomain;
                     activeEmailDisplay.textContent = currentEmail;
                     
                     showSkeletonInbox();
@@ -612,16 +616,18 @@ footer a{color:#486581;text-decoration:none;margin-right:16px}
         function fetchDomains() {
             [inactiveSelect, activeSelect].forEach((select) => {
                 select.innerHTML = '';
-                const option = document.createElement('option');
-                option.value = MAIL_DOMAIN;
-                option.textContent = MAIL_DOMAIN;
-                option.selected = true;
-                select.appendChild(option);
+                MAIL_DOMAINS.forEach((domain) => {
+                    const option = document.createElement('option');
+                    option.value = domain;
+                    option.textContent = domain;
+                    option.selected = domain === MAIL_DOMAIN;
+                    select.appendChild(option);
+                });
             });
             restoreSession();
         }
 
-        function setCustomEmail() {
+        async function setCustomEmail() {
             let alias = inactiveInput.value.trim();
             const domain = inactiveSelect.value;
 
@@ -643,6 +649,17 @@ footer a{color:#486581;text-decoration:none;margin-right:16px}
             alias = alias.replace(/[^a-zA-Z0-9._-]/g, "").toLowerCase();
             inactiveInput.value = alias;
 
+            if (domain === 'guerrillamailblock.com') {
+                try {
+                    const res = await fetchWithTimeout(`${GUERRILLA_API}?f=set_email_user&email_user=${encodeURIComponent(alias)}&lang=en`);
+                    const data = await res.json();
+                    if (!data.sid_token) throw new Error('Guerrilla session error');
+                    localStorage.setItem(`tm_guerrilla_sid_${alias}@${domain}`, data.sid_token);
+                } catch (e) {
+                    showToast('Gagal menghubungi Guerrilla Mail. Coba lagi atau pilih domain lain.', 'error', 4000);
+                    return;
+                }
+            }
             currentEmail = `${alias}@${domain}`;
             activeEmailDisplay.textContent = currentEmail;
 
@@ -666,7 +683,46 @@ footer a{color:#486581;text-decoration:none;margin-right:16px}
             if (btnRefresh) btnRefresh.classList.add('animate-spin');
             const storageKey = `tempmail_data_${currentEmail}`;
             const alias = currentEmail.split('@')[0];
+            const domain = currentEmail.split('@')[1];
             try {
+                if (domain === 'guerrillamailblock.com' || GRABMAIL_DOMAINS.includes(domain)) {
+                    const deleted = getDeletedIds(currentEmail);
+                    let apiMessages = [];
+                    if (domain === 'guerrillamailblock.com') {
+                        let sid = localStorage.getItem(`tm_guerrilla_sid_${currentEmail}`);
+                        if (!sid) {
+                            const sres = await fetchWithTimeout(`${GUERRILLA_API}?f=set_email_user&email_user=${encodeURIComponent(alias)}&lang=en`);
+                            const sdata = await sres.json();
+                            sid = sdata.sid_token;
+                            if (sid) localStorage.setItem(`tm_guerrilla_sid_${currentEmail}`, sid);
+                        }
+                        const res = await fetchWithTimeout(`${GUERRILLA_API}?f=check_email&seq=0&sid_token=${encodeURIComponent(sid || '')}`);
+                        const data = await res.json();
+                        apiMessages = (data.list || []).map((m) => ({
+                            id: `g-${m.mail_id}`, guerrillaId: m.mail_id,
+                            from: m.mail_from || '', subject: m.mail_subject || '(Tanpa Subjek)',
+                            date: m.mail_date || '', created_at: m.mail_timestamp ? new Date(m.mail_timestamp * 1000).toISOString() : '',
+                            text: (m.mail_excerpt || '').replace(/\s+/g, ' ').trim()
+                        }));
+                    } else {
+                        const res = await fetchWithTimeout(`${GRABMAIL_API}/mailbox?address=${encodeURIComponent(currentEmail)}`);
+                        if (!res.ok) throw new Error('GrabMail list error');
+                        const data = await res.json();
+                        apiMessages = (data.messages || []).map((m) => ({
+                            id: `grab-${m.id}`, grabId: m.id,
+                            from: m.from || '', subject: m.subject || '(Tanpa Subjek)',
+                            date: m.date ? new Date(m.date).toLocaleString('id-ID', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : '',
+                            created_at: m.date || '', text: ''
+                        }));
+                    }
+                    apiMessages = apiMessages.filter((m) => !deleted.has(m.id));
+                    const saved = localStorage.getItem(storageKey);
+                    const existingMessages = saved ? JSON.parse(saved) : [];
+                    globalMessages = mergeMessages(existingMessages.filter((m) => !deleted.has(m.id)), apiMessages);
+                    localStorage.setItem(storageKey, JSON.stringify(globalMessages));
+                    renderMessages(globalMessages);
+                    return;
+                }
                 const response = await fetchWithTimeout(`${MAIL_API_BASE}/list?recipient=${encodeURIComponent(alias)}`);
                 if (!response.ok) throw new Error('InboxKitten list error');
                 const data = await response.json();
@@ -817,6 +873,24 @@ footer a{color:#486581;text-decoration:none;margin-right:16px}
             document.getElementById('detailAvatar').textContent = getInitials(senderInfo.name);
             
             let bodyContent = msg.html || '';
+            if (!bodyContent && msg.guerrillaId) {
+                try {
+                    const sid = localStorage.getItem(`tm_guerrilla_sid_${currentEmail}`) || '';
+                    const res = await fetchWithTimeout(`${GUERRILLA_API}?f=fetch_email&email_id=${encodeURIComponent(msg.guerrillaId)}&sid_token=${encodeURIComponent(sid)}`, 15000);
+                    const data = await res.json();
+                    bodyContent = data.mail_body || '';
+                    if (bodyContent) { msg.html = bodyContent; localStorage.setItem(`tempmail_data_${currentEmail}`, JSON.stringify(globalMessages)); }
+                } catch (e) { bodyContent = 'Isi pesan gagal dimuat. Periksa koneksi Anda, lalu kembali dan buka lagi pesan ini.'; }
+            }
+            if (!bodyContent && msg.grabId) {
+                try {
+                    const res = await fetchWithTimeout(`${GRABMAIL_API}/message/${encodeURIComponent(msg.grabId)}?mailbox=${encodeURIComponent(currentEmail)}`, 15000);
+                    if (!res.ok) throw new Error('GrabMail message error');
+                    const data = await res.json();
+                    bodyContent = data.html || data.text || '';
+                    if (bodyContent) { msg.html = bodyContent; localStorage.setItem(`tempmail_data_${currentEmail}`, JSON.stringify(globalMessages)); }
+                } catch (e) { bodyContent = 'Isi pesan gagal dimuat. Periksa koneksi Anda, lalu kembali dan buka lagi pesan ini.'; }
+            }
             if (!bodyContent && msg.region && msg.key) {
                 try {
                     const res = await fetchWithTimeout(`${MAIL_API_BASE}/getHtml?region=${encodeURIComponent(msg.region)}&key=${encodeURIComponent(msg.key)}`, 15000);
