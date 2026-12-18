@@ -1,230 +1,964 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kebijakan Garansi - FStore Official</title>
-<meta name="description" content="Ketentuan garansi akun FStore Official, syarat klaim, pengecualian, dan kontak admin.">
-<link rel="canonical" href="https://fstore.web.id/">
-<link rel="icon" href="https://fstore.web.id/logo.png">
-<style>
-*{box-sizing:border-box}
-:root{--navy:#0f2a44;--text:#243b53;--muted:#627d98;--line:#d9e2ec;--blue:#0969da;--bg:#f7f9fb;--green:#128c4a}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:15.5px;line-height:1.7}
-a{color:var(--blue)}
-.header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
-.header-in{max-width:1160px;margin:auto;padding:12px 24px;display:flex;align-items:center;gap:30px}
-.logo{display:flex;align-items:center;gap:11px;color:var(--navy);text-decoration:none;min-width:0}
-.logo img{height:42px;width:auto;max-width:120px;object-fit:contain}
-.logo b{display:block;font-size:17px;line-height:1.15;white-space:nowrap}
-.logo span{font-size:11.5px;color:var(--muted);white-space:nowrap}
-.nav{margin-left:auto;display:flex;align-items:center;gap:24px;font-size:14px;font-weight:600}
-.nav a{color:#334e68;text-decoration:none;padding:8px 0}
-.nav a:hover,.nav a.active{color:var(--blue)}
-.nav .wa{background:var(--green);color:#fff;padding:8px 14px;border-radius:6px}
-.menu-btn{display:none;margin-left:auto;background:#fff;border:1px solid var(--line);border-radius:6px;padding:8px 12px;font:inherit;font-weight:700;color:var(--navy);cursor:pointer}
-.wrap{max-width:1160px;margin:auto;padding:34px 24px 64px}
-.path{font-size:13px;color:var(--muted);margin-bottom:20px}
-.path a{text-decoration:none}
-.layout{display:grid;grid-template-columns:220px minmax(0,760px);gap:56px;justify-content:center;align-items:start}
-.toc{position:sticky;top:92px;font-size:14px}
-.toc p{margin:0 0 10px;font-size:12px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
-.toc a{display:block;color:#486581;text-decoration:none;padding:6px 0 6px 12px;border-left:2px solid var(--line)}
-.toc a:hover{color:var(--blue);border-left-color:var(--blue)}
-.toc .services{margin-top:28px}
-article{background:#fff;border:1px solid var(--line);border-radius:8px;padding:42px 48px}
-h1{font-size:36px;line-height:1.15;letter-spacing:-.025em;color:var(--navy);margin:0 0 10px}
-.updated{font-size:13.5px;color:var(--muted);margin-bottom:24px}
-.lead{font-size:16.5px;margin:0 0 26px}
-.facts{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:28px 0 8px}
-.fact{padding:16px 18px 16px 0}
-.fact+.fact{border-left:1px solid var(--line);padding-left:18px}
-.fact small{display:block;color:var(--muted);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px}
-.fact strong{color:var(--navy);font-size:15px}
-h2{font-size:21px;line-height:1.3;letter-spacing:-.01em;color:var(--navy);margin:38px 0 12px;scroll-margin-top:96px}
-p{margin:0 0 14px}
-ul,ol{margin:8px 0 16px;padding-left:23px}
-li{margin:6px 0}
-.note{background:#fff8e6;border-left:3px solid #d9a400;padding:13px 16px;margin:22px 0;color:#5c4a12}
-details{border-top:1px solid var(--line);padding:14px 0}
-details:last-of-type{border-bottom:1px solid var(--line)}
-summary{cursor:pointer;font-weight:700;color:var(--navy)}
-details p{margin:10px 0 2px}
-.contact{margin-top:38px;background:var(--navy);color:#dbeafe;border-radius:8px;padding:24px}
-.contact h2{color:#fff;margin:0 0 8px}
-.contact p{margin-bottom:16px}
-.contact a{display:inline-block;background:#fff;color:var(--navy);text-decoration:none;font-weight:800;padding:10px 16px;border-radius:6px}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FStore Mail — Email Sementara</title>
+    <meta name="description" content="FStore Mail: buat email sementara dan baca inbox secara instan tanpa ribet.">
+    <link rel="canonical" href="https://fstore.web.id/">
+    <link rel="icon" type="image/jpeg" href="https://fstore.web.id/logo.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.0.5/purify.min.js"></script>
+    <style>
+        .word-wrap-fix {
+            overflow-wrap: break-word;
+            word-wrap: break-word;
+            word-break: break-word;
+        }
+        #detailBody { 
+            font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+            line-height: 1.6;
+        }
+        #detailBody a { color: #2563eb; text-decoration: underline; }
+        #detailBody img { max-width: 100%; height: auto; border-radius: 0.5rem; }
+        /* Toast notification */
+        #toast {
+            transition: opacity 0.3s ease, transform 0.3s ease;
+            opacity: 0;
+            transform: translateY(-1rem);
+            pointer-events: none;
+        }
+        #toast.show {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+        /* Dropdown menu */
+        #menuDropdown {
+            transition: opacity 0.2s ease, transform 0.2s ease;
+            transform-origin: top right;
+        }
+        #menuDropdown:not(.hidden) {
+            animation: fadeIn 0.2s ease;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        /* Skeleton loading */
+        .skeleton {
+            background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+            background-size: 200% 100%;
+            animation: shimmer 1.5s infinite;
+        }
+        @keyframes shimmer {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+        /* Spinner */
+        .spinner {
+            border: 3px solid rgba(0,0,0,0.1);
+            border-top-color: #3b82f6;
+            border-radius: 50%;
+            width: 2rem;
+            height: 2rem;
+            animation: spin 0.8s linear infinite;
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        /* Custom modal */
+        #modalOverlay {
+            transition: opacity 0.3s ease;
+        }
+        #modalContent {
+            transition: transform 0.3s ease;
+            transform: scale(0.9);
+        }
+        #modalOverlay:not(.hidden) #modalContent {
+            transform: scale(1);
+        }
+    
+/* ===== Mail v2 ===== */
+:root{--navy:#0f2a44;--blue:#0969da;--line:#d9e2ec;--muted:#627d98}
+body{background:#eef2f6!important;color:#243b53;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.site-header{position:sticky;top:0;z-index:40;background:#fff;border-bottom:1px solid var(--line)}
+.header-in{max-width:1160px;margin:auto;padding:11px 24px;display:flex;align-items:center;gap:28px;position:relative}
+.logo img{height:42px;width:auto;max-width:120px;object-fit:contain;display:block}
+.top-nav{margin-left:auto;display:flex;align-items:center;gap:23px;font-size:14px;font-weight:600}
+.top-nav a{color:#334e68;text-decoration:none}.top-nav a:hover,.top-nav a.active{color:var(--blue)}
+.top-nav .wa{background:#128c4a;color:#fff;padding:8px 14px;border-radius:7px;white-space:nowrap}
+#menuButton{display:none;margin-left:auto;background:#fff;border:1px solid var(--line);border-radius:7px;padding:8px 14px;font-weight:700;color:var(--navy);cursor:pointer}
+#menuDropdown{position:absolute;right:24px;top:calc(100% + 8px);width:260px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 20px 40px -24px rgba(15,42,68,.45);padding:8px;z-index:50}
+#menuDropdown a{display:block;padding:12px 13px;border-radius:8px;color:var(--navy);font-weight:650;text-decoration:none}
+#menuDropdown a:hover{background:#eef4ff}
+main{max-width:1160px!important;padding:28px 24px 64px!important}
+#mainView{display:grid;grid-template-columns:390px minmax(0,1fr);gap:20px;align-items:start}
+#mainView>*{margin:0!important}
+.panel{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 20px 42px -34px rgba(15,42,68,.5);animation:rise .45s ease}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.mail-panel{padding:26px;position:sticky;top:92px}
+.mail-icon{width:46px;height:46px;border-radius:11px;background:var(--navy);display:flex;align-items:center;justify-content:center;margin-bottom:15px}
+.mail-icon svg{width:24px;height:24px;stroke:#fff}
+.mail-panel h1{font-size:25px;color:var(--navy);letter-spacing:-.02em;margin:0 0 6px}
+.mail-panel .lead{color:var(--muted);font-size:14.5px;margin:0 0 20px}
+.step{display:flex;align-items:center;gap:9px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+.step b{width:22px;height:22px;border-radius:50%;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px}
+#inactiveForm,#activeForm{display:grid;gap:11px}
+#inactiveForm.hidden,#activeForm.hidden{display:none}
+#customAliasInactive,#domainSelectInactive{height:54px;border:1px solid #bcccdc!important;border-radius:9px!important;background:#f8fafc!important;padding:0 14px!important;font-size:15px!important}
+#customAliasInactive:focus,#domainSelectInactive:focus{outline:3px solid rgba(9,105,218,.17);border-color:var(--blue)!important;background:#fff!important}
+#createBtn,#randomBtn{min-height:52px;border-radius:9px!important;font-weight:800!important;font-size:15px!important;transition:transform .12s,background .18s}
+#createBtn{background:var(--blue)!important}#createBtn:hover{background:#075dbd!important}
+#randomBtn{background:#fff!important;color:var(--navy)!important;border:1px solid #bcccdc}
+#randomBtn:hover{border-color:var(--blue);color:var(--blue)!important}
+#createBtn:active,#randomBtn:active{transform:scale(.985)}
+.current-email.hidden{display:none}
+.current-email{margin-top:20px;background:#f0f7ff;border:1px solid #c7def7;border-radius:11px;padding:16px}
+.current-email .label{font-size:11.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:#175a9c}
+#activeEmailDisplay{color:var(--navy);font-size:17px;margin:4px 0 13px;word-break:break-all}
+.copy-btn{width:100%;min-height:48px;background:var(--navy);color:#fff;border:0;border-radius:8px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
+.copy-btn:hover{background:#173d63}
+.privacy-note{color:var(--muted);font-size:12.5px;margin:15px 0 0}
+.inbox-panel{overflow:hidden;min-height:520px}
+.inbox-head{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 22px;border-bottom:1px solid var(--line)}
+.inbox-head h2{font-size:20px;color:var(--navy);margin:0;display:flex;align-items:center;gap:9px}
+#mailCount{background:#e7f0fb;color:#175a9c;font-size:12px;font-weight:800;border-radius:999px;padding:2px 9px}
+.inbox-head p{color:var(--muted);font-size:13px;margin:2px 0 0}
+.refresh-btn{min-height:42px;background:#fff;border:1px solid #bcccdc;color:var(--navy);border-radius:8px;padding:8px 14px;font-weight:750;cursor:pointer;display:flex;align-items:center;gap:7px}
+.refresh-btn:hover{border-color:var(--blue);color:var(--blue)}
+#messageList>div{border-bottom:1px solid #edf2f7;transition:background .15s}
+#messageList>div:hover{background:#f5f9ff}
+#messageDetailView{max-width:860px;margin:auto}
+.detail-card{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
 footer{background:#fff;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
 .footer-in{max-width:1160px;margin:auto;padding:22px 24px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 28px}
 footer a{color:#486581;text-decoration:none;margin-right:16px}
-@media(max-width:900px){
-  .wrap{padding:26px 18px 52px}
-  .layout{grid-template-columns:minmax(0,760px);gap:18px}
-  .toc{position:static;background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 16px;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
-  .toc::-webkit-scrollbar{display:none}
-  .toc p{display:none}
-  .toc a{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:6px 12px;margin-right:8px;background:#fff;font-size:13px}
-  .toc a:hover{border-color:var(--blue)}
-}
+@media(max-width:920px){.top-nav{gap:15px;font-size:13px}.top-nav .wa{padding:8px 10px}
+#mainView{grid-template-columns:1fr}.mail-panel{position:static}.inbox-panel{min-height:420px}}
 @media(max-width:680px){
-  body{font-size:15px;padding-bottom:68px}
-  .header-in{padding:9px 14px;gap:12px}
-  .logo img{height:34px;max-width:105px}
-  .menu-btn{display:block;padding:8px 14px}
-  .nav{display:none;position:absolute;top:100%;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);padding:8px 16px 16px;flex-direction:column;align-items:stretch;gap:0;box-shadow:0 14px 24px rgba(15,42,68,.10);max-height:calc(100dvh - 58px);overflow:auto}
-  .nav.open{display:flex}
-  .nav a{padding:13px 2px;border-bottom:1px solid #eef2f6;font-size:15px}
-  .nav .wa{text-align:center;margin-top:12px;border:0;padding:12px}
-  .wrap{padding:18px 12px 36px}
-  .path{margin-bottom:12px;font-size:12.5px}
-  .layout{gap:12px}
-  .toc{padding:10px 12px;border-radius:8px}
-  .toc a{padding:6px 11px;font-size:12.5px}
-  article{padding:24px 18px;border-radius:8px}
-  h1{font-size:27px;margin-bottom:7px}
-  .updated{margin-bottom:18px}
-  .lead{font-size:15.5px;margin-bottom:20px}
-  .facts{grid-template-columns:repeat(3,1fr);margin:20px 0 4px}
-  .fact{padding:12px 10px 12px 0}
-  .fact+.fact{padding-left:10px}
-  .fact small{font-size:10px;line-height:1.35}
-  .fact strong{font-size:13px;line-height:1.4;display:block}
-  h2{font-size:19px;margin:30px 0 10px;scroll-margin-top:76px}
-  ul,ol{padding-left:21px}
-  .note{padding:12px 13px}
-  summary{padding:2px 0}
-  .contact{padding:20px 18px;margin-top:30px}
-  .contact a{display:block;text-align:center;padding:12px}
-  .mobile-claim{display:flex!important}
-  .footer-in{padding:18px 16px}
+ .header-in{padding:9px 14px}.logo img{height:34px;max-width:105px}.top-nav{display:none}#menuButton{display:block}
+ #menuDropdown{right:12px;left:12px;width:auto}
+ main{padding:16px 12px 42px!important}.mail-panel{padding:21px 18px}.mail-panel h1{font-size:23px}
+ .inbox-head{padding:17px}.inbox-head p{display:none}.refresh-btn span{display:none}.refresh-btn{padding:8px 11px}
+ .footer-in{padding:18px 16px}
 }
-.mobile-claim{display:none;position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom));gap:10px;align-items:center}
-.mobile-claim div{flex:1;min-width:0}
-.mobile-claim b{display:block;color:var(--navy);font-size:13.5px;line-height:1.3}
-.mobile-claim span{font-size:12px;color:var(--muted)}
-.mobile-claim a{background:var(--green);color:#fff;text-decoration:none;font-weight:800;padding:11px 15px;border-radius:6px;white-space:nowrap}
-@media(max-width:380px){
-  .facts{grid-template-columns:1fr}
-  .fact{padding:11px 0}
-  .fact+.fact{border-left:0;border-top:1px solid var(--line);padding-left:0}
-  .fact strong{font-size:14px}
-  article{padding:22px 16px}
-  h1{font-size:25px}
-}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
-<body>
-<header class="header">
-  <div class="header-in">
-    <a class="logo" href="./" aria-label="FStore Official - Beranda"><img src="https://fstore.web.id/logo.png" alt="FStore Official"></a>
-    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
-    <nav class="nav" id="main-nav" aria-label="Navigasi utama">
-      <a class="active" href="./">Garansi</a>
-      <a href="toko/">Toko</a>
-      <a href="mail/">Mail</a>
-      <a href="2fa/">2FA</a>
-      <a href="decode/">Decoder</a>
-      <a href="notes/">Notes</a>
-      <a class="wa" href="https://wa.me/6285133334542" target="_blank" rel="noopener noreferrer">WhatsApp Admin</a>
-    </nav>
-  </div>
-</header>
+<body class="bg-slate-50 font-sans min-h-screen">
+    
+    <!-- Custom Modal -->
+    <div id="modalOverlay" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+        <div id="modalContent" class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl">
+            <h3 id="modalTitle" class="text-lg font-bold text-slate-800 mb-4">Konfirmasi</h3>
+            <p id="modalMessage" class="text-slate-600 mb-6">Apakah Anda yakin?</p>
+            <div class="flex gap-3 justify-end">
+                <button id="modalCancel" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg font-medium transition">Tidak</button>
+                <button id="modalConfirm" class="px-4 py-2 bg-red-500 hover:bg-red-600 text-white rounded-lg font-medium transition">Ya</button>
+            </div>
+        </div>
+    </div>
 
-<main class="wrap">
-  <div class="path"><a href="./">Beranda</a> &rsaquo; Kebijakan Garansi</div>
-  <div class="layout">
-    <aside class="toc" aria-label="Daftar isi">
-      <p>Di halaman ini</p>
-      <a href="#ketentuan">Ketentuan garansi</a>
-      <a href="#klaim">Syarat klaim</a>
-      <a href="#pengecualian">Pengecualian</a>
-      <a href="#faq">Pertanyaan umum</a>
-      <a href="#kontak">Hubungi admin</a>
-      <p class="services">Layanan lain</p>
-      <a href="toko/">Toko FStore</a>
-      <a href="mail/">FStore Mail</a>
-      <a href="2fa/">2FA Authenticator</a>
-      <a href="decode/">QR Decoder</a>
-      <a href="notes/">Notes</a>
-    </aside>
+    <!-- Toast notification -->
+    <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 bg-slate-800 text-white px-5 py-3 rounded-xl shadow-lg text-sm font-medium z-50 max-w-[90%] sm:max-w-md"></div>
 
-    <article>
-      <h1>Kebijakan Garansi</h1>
-      <div class="updated">Terakhir diperbarui pada 16 Februari 2026</div>
-      <p class="lead">Garansi ini berlaku untuk akun Twitter, Instagram, dan media sosial lain yang dibeli dari FStore Official. Baca ketentuan berikut sebelum melakukan pembelian agar klaim dapat diproses dengan benar.</p>
+    <header class="site-header"><div class="header-in">
+<a class="logo" href="./" aria-label="FStore Official - Beranda"><img src="https://fstore.web.id/logo.png" alt="FStore Official"></a>
+<nav class="top-nav"><a href="./kebijakan-garansi/">Garansi</a><a href="./toko/">Toko</a><a class="active" href="./">Mail</a><a href="./2fa/">2FA</a><a href="./decode/">Decoder</a><a href="./notes/">Notes</a>
+<a class="wa" href="https://wa.me/6285133334542" target="_blank" rel="noopener noreferrer">WhatsApp Admin</a></nav>
+<button id="menuButton" type="button">Menu</button>
+<div id="menuDropdown" class="hidden">
+<a href="./kebijakan-garansi/">Kebijakan Garansi</a><a href="./toko/">Toko FStore</a><a href="./">FStore Mail</a><a href="./2fa/">2FA Authenticator</a><a href="./decode/">QR Decoder</a><a href="./notes/">Notes</a>
+<a href="https://wa.me/6285133334542" target="_blank" rel="noopener noreferrer">WhatsApp Admin</a>
+<a href="https://x.com/F_StoreOfficial" target="_blank" rel="noopener noreferrer">Twitter / X</a>
+</div></div></header>
 
-      <div class="facts" aria-label="Ringkasan garansi">
-        <div class="fact"><small>Masa garansi</small><strong>1x24 jam</strong></div>
-        <div class="fact"><small>Berlaku untuk</small><strong>Login pertama</strong></div>
-        <div class="fact"><small>Bukti klaim</small><strong>Video screen recording</strong></div>
-      </div>
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        
+        <div id="mainView" class="space-y-6 lg:space-y-8">
+            
+            <section class="panel mail-panel"><span class="mail-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><h1>FStore Mail</h1><p class="lead">Buat alamat email sementara, salin alamatnya, lalu baca pesan yang masuk di kotak masuk.</p><p class="step"><b>1</b> Buat alamat email</p>
+                
 
-      <h2 id="ketentuan">Ketentuan garansi</h2>
-      <p>Pembeli dapat mengajukan klaim apabila mengalami salah satu kendala berikut pada saat pertama kali login:</p>
-      <ul>
-        <li>data login yang diberikan salah atau tidak dapat digunakan;</li>
-        <li>akun terkunci (<em>locked</em>) saat pertama kali diakses;</li>
-        <li>muncul permintaan kode 2FA, tetapi kode cadangan tidak diberikan oleh penjual.</li>
-      </ul>
-      <div class="note"><strong>Penting:</strong> apabila terjadi kendala, jangan mengubah email, nomor HP, password, atau pengaturan 2FA sebelum admin memeriksa laporan Anda.</div>
-      <p>Garansi tidak berlaku setelah akun berhasil digunakan dan kemudian mengalami kendala akibat pemakaian pembeli.</p>
+                <!-- Inactive form -->
+                <div id="inactiveForm" class="space-y-3">
+                    <input type="text" id="customAliasInactive" oninput="saveDraftAlias()" class="w-full px-4 py-3 bg-slate-50 border-2 border-slate-200 rounded-xl focus:border-blue-500 focus:ring-4 focus:ring-blue-50 text-slate-800 text-lg font-medium" placeholder="Nama pengguna (min. 4 karakter)">
+                    
+                    <select id="domainSelectInactive" class="w-full px-4 py-3 bg-slate-50 border-2 border-slate-200 rounded-xl focus:border-blue-500 focus:ring-4 focus:ring-blue-50 text-slate-700 font-medium cursor-pointer">
+                        <option value="" disabled selected>Pilih domain</option>
+                    </select>
 
-      <h2 id="klaim">Syarat klaim</h2>
-      <ol>
-        <li>Laporan dikirim maksimal 1x24 jam sejak kendala ditemukan.</li>
-        <li>Sertakan video <em>screen recording</em> dari proses login sampai pesan error muncul.</li>
-        <li>Jangan mengubah data akun sebelum admin selesai memeriksa laporan.</li>
-        <li>Admin akan memeriksa bukti klaim sebelum menentukan perbaikan atau penggantian akun.</li>
-      </ol>
+                    <div class="flex flex-col gap-2">
+                        <button id="createBtn" onclick="setCustomEmail()" class="w-full bg-blue-500 hover:bg-blue-600 text-white px-5 py-3 rounded-xl font-medium text-sm transition-all flex items-center justify-center gap-2">
+                            <span>Buat Email</span>
+                            <span id="createSpinner" class="hidden"><div class="spinner w-4 h-4 border-2"></div></span>
+                        </button>
+                        <button id="randomBtn" onclick="randomAlias()" class="w-full bg-purple-400 hover:bg-purple-500 text-white px-4 py-3 rounded-xl font-medium text-sm transition-all flex items-center justify-center gap-2">
+                            <span>Buat Acak</span>
+                            <span id="randomSpinner" class="hidden"><div class="spinner w-4 h-4 border-2"></div></span>
+                        </button>
+                    </div>
+                </div>
 
-      <h2 id="pengecualian">Pengecualian</h2>
-      <p>Garansi tidak berlaku untuk hal-hal berikut:</p>
-      <ul>
-        <li>akun dibatasi atau dinonaktifkan karena melanggar kebijakan platform;</li>
-        <li>pembeli telah mengganti email, nomor HP, password, atau memasang 2FA;</li>
-        <li>pembeli lupa password setelah akun berhasil digunakan;</li>
-        <li>akun dihubungkan ke aplikasi pihak ketiga yang tidak aman;</li>
-        <li>gangguan massal dari Twitter, Instagram, atau platform terkait;</li>
-        <li>klaim diajukan melewati batas waktu atau tanpa video bukti.</li>
-      </ul>
-      <p>Klaim palsu atau rekayasa bukti akan mengakibatkan pemblokiran permanen dan <em>blacklist</em> dari FStore Official. Dengan melakukan transaksi, pembeli dianggap menyetujui seluruh ketentuan di halaman ini.</p>
+                <!-- Active form -->
+                <div id="activeForm" class="hidden space-y-3">
+                    <div class="flex bg-slate-50 border-2 border-slate-200 rounded-xl focus-within:border-blue-500 focus-within:ring-4 focus-within:ring-blue-50 overflow-hidden">
+                        <input type="text" id="customAliasActive" class="px-3 py-3 w-full min-w-0 bg-transparent text-slate-800 text-lg font-medium focus:outline-none" placeholder="Nama pengguna" disabled>
+                        <div class="flex items-center px-3 text-slate-400 font-bold bg-slate-100 border-l border-slate-200">@</div>
+                        <select id="domainSelectActive" class="px-2 py-3 w-full max-w-[168px] sm:max-w-[200px] bg-slate-100 text-slate-700 text-[15px] font-medium focus:outline-none" disabled>
+                            <option value="" disabled>Pilih domain</option>
+                        </select>
+                    </div>
 
-      <h2 id="faq">Pertanyaan umum</h2>
-      <details>
-        <summary>Apakah garansi berlaku setelah akun berhasil login?</summary>
-        <p>Tidak. Garansi hanya mencakup kendala pada login pertama setelah akun dikirim.</p>
-      </details>
-      <details>
-        <summary>Apa yang harus dilakukan jika akun terkunci?</summary>
-        <p>Berhenti mengubah data akun, rekam proses login sampai pesan error terlihat, lalu kirimkan videonya kepada admin maksimal 1x24 jam sejak kendala ditemukan.</p>
-      </details>
-      <details>
-        <summary>Apakah akun yang memenuhi syarat langsung diganti?</summary>
-        <p>Admin memeriksa bukti terlebih dahulu. Akun yang memenuhi syarat akan dibantu perbaikan atau penggantian sesuai kondisi dan ketersediaan stok.</p>
-      </details>
+                    <div class="flex gap-2">
+                        <button onclick="createNewAccount()" class="flex-1 bg-green-500 hover:bg-green-600 text-white p-3 rounded-xl flex items-center justify-center transition-all" aria-label="Akun Baru">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+                            </svg>
+                        </button>
+                        <button onclick="confirmDeleteAccount()" class="flex-1 bg-red-400 hover:bg-red-500 text-white p-3 rounded-xl flex items-center justify-center transition-all" aria-label="Hapus Akun">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
 
-      <section class="contact" id="kontak">
-        <h2>Masih perlu bantuan?</h2>
-        <p>Siapkan video bukti dan detail pembelian, kemudian hubungi admin melalui WhatsApp di nomor +62 851-3333-4542.</p>
-        <a href="https://wa.me/6285133334542" target="_blank" rel="noopener noreferrer">Chat WhatsApp Admin</a>
-      </section>
-    </article>
-  </div>
-</main>
+                <!-- Active email display -->
+                <div class="current-email hidden" id="currentEmailBox">
+                    <div>
+                        <span class="label">Langkah 2 · Salin alamat Anda</span>
+                        <span id="activeEmailDisplay" class="font-bold text-slate-800 text-lg sm:text-xl word-wrap-fix block">Menunggu pengaturan...</span>
+                    </div>
+                    <button onclick="copyEmail()" class="copy-btn" aria-label="Salin email">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path>
+                        </svg>
+                        <span>Salin Email</span>
+                    </button>
+                </div>
+                <p class="privacy-note">Kotak masuk bersifat publik: siapa pun yang tahu alamatnya dapat membaca pesannya, dan pesan hanya tersimpan sementara. Jangan memakai email ini untuk akun penting atau data sensitif.</p>
+            </section>
 
-<div class="mobile-claim"><div><b>Butuh klaim garansi?</b><span>Siapkan video bukti login</span></div><a href="https://wa.me/6285133334542" target="_blank" rel="noopener noreferrer">Chat Admin</a></div>
-<footer>
-  <div class="footer-in">
-    <div>&copy; 2026 FStore Official</div>
-    <div><a href="toko/">Toko</a><a href="mail/">Mail</a><a href="2fa/">2FA</a><a href="decode/">Decoder</a><a href="notes/">Notes</a><a href="https://x.com/F_StoreOfficial" target="_blank" rel="noopener noreferrer">Twitter/X</a></div>
-  </div>
-</footer>
-<script>
-  const button=document.querySelector('.menu-btn');
-  const nav=document.getElementById('main-nav');
-  button.addEventListener('click',()=>{const open=nav.classList.toggle('open');button.setAttribute('aria-expanded',String(open));});
-</script>
+            <!-- Inbox -->
+            <section class="panel inbox-panel">
+                <div class="inbox-head">
+                    <div><h2>Kotak Masuk <span id="mailCount">0</span></h2><p>Pesan baru diperiksa otomatis setiap 10 detik.</p></div>
+                    <button onclick="fetchMessages()" class="refresh-btn" aria-label="Segarkan">
+                        <svg id="refreshIcon" class="w-4 h-4 mr-2 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                        </svg>
+                        <span>Segarkan</span>
+                    </button>
+                </div>
+
+                <div id="messageList">
+                    <!-- Akan diisi JS -->
+                </div>
+            </section>
+        </div>
+
+        <!-- Detail Pesan -->
+        <div id="messageDetailView" class="hidden max-w-4xl mx-auto">
+            <button onclick="backToInbox()" class="mb-6 flex items-center text-slate-600 hover:text-blue-600 bg-white border border-slate-200 px-4 py-2.5 rounded-xl shadow-sm transition-all font-semibold group" aria-label="Kembali ke inbox">
+                <svg class="w-5 h-5 mr-2 transform group-hover:-translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+                </svg>
+                Kembali ke Inbox
+            </button>
+            
+            <div class="detail-card">
+                <div class="p-5 sm:p-8 border-b border-slate-100 bg-slate-50/50">
+                    <h2 id="detailSubject" class="text-2xl sm:text-3xl font-bold text-slate-900 mb-6 word-wrap-fix leading-tight">...</h2>
+                    <div class="flex items-start sm:items-center gap-4">
+                        <div id="detailAvatar" class="w-12 h-12 rounded-full bg-gradient-to-br from-blue-500 to-indigo-600 text-white flex items-center justify-center font-bold text-xl shadow-inner shrink-0">?</div>
+                        <div class="flex-grow min-w-0">
+                            <div class="flex flex-col sm:flex-row sm:justify-between sm:items-baseline gap-1">
+                                <h3 id="detailFromName" class="font-bold text-slate-800 text-base sm:text-lg truncate">...</h3>
+                                <span id="detailDate" class="text-xs sm:text-sm text-slate-500 font-medium whitespace-nowrap">...</span>
+                            </div>
+                            <p id="detailFromEmail" class="text-sm text-slate-500 truncate">...</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="p-5 sm:p-8 bg-white min-h-[300px]">
+                    <div id="detailBody" class="text-slate-800 word-wrap-fix overflow-x-auto">Memuat isi pesan...</div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+    <footer><div class="footer-in"><div>&copy; 2026 FStore Official</div>
+    <div><a href="./kebijakan-garansi/">Garansi</a><a href="./toko/">Toko</a><a href="./2fa/">2FA</a><a href="./decode/">Decoder</a><a href="./notes/">Notes</a></div></div></footer>
+
+    <script>
+        // Penyedia email sementara: InboxKitten (API publik, tanpa kunci).
+        // Daftar pesan: GET /api/v1/mail/list?recipient=<nama>
+        // Isi pesan:    GET /api/v1/mail/getHtml?region=<region>&key=<key>
+        const MAIL_DOMAIN = 'inboxkitten.com';
+        const MAIL_DOMAINS = ['inboxkitten.com', 'guerrillamailblock.com', 'grabmail.io', 'mixozia.com', 'linqmail.com'];
+        const MAIL_API_BASE = 'https://inboxkitten.com/api/v1/mail';
+        const GUERRILLA_API = 'https://api.guerrillamail.com/ajax.php';
+        const GRABMAIL_API = 'https://grabmail.io/api/v1';
+        const GRABMAIL_DOMAINS = ['grabmail.io', 'mixozia.com', 'linqmail.com'];
+
+        let currentEmail = '';
+        let globalMessages = [];
+        let fetchInterval;
+
+        const inactiveForm = document.getElementById('inactiveForm');
+        const activeForm = document.getElementById('activeForm');
+        const inactiveInput = document.getElementById('customAliasInactive');
+        const inactiveSelect = document.getElementById('domainSelectInactive');
+        const activeInput = document.getElementById('customAliasActive');
+        const activeSelect = document.getElementById('domainSelectActive');
+        const activeEmailDisplay = document.getElementById('activeEmailDisplay');
+        const currentEmailBox = document.getElementById('currentEmailBox');
+
+        // Modal elements
+        const modalOverlay = document.getElementById('modalOverlay');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalMessage = document.getElementById('modalMessage');
+        const modalConfirm = document.getElementById('modalConfirm');
+        const modalCancel = document.getElementById('modalCancel');
+        let modalResolve = null;
+
+        // Nama untuk random
+        const firstNames = ['john', 'jane', 'mike', 'sarah', 'david', 'lisa', 'alex', 'emma', 'chris', 'anna', 'peter', 'linda', 'kevin', 'nina', 'brian', 'amanda', 'steve', 'laura', 'daniel', 'rachel'];
+        const lastNames = ['smith', 'johnson', 'williams', 'brown', 'jones', 'garcia', 'miller', 'davis', 'rodriguez', 'martinez', 'wilson', 'anderson', 'taylor', 'thomas', 'moore', 'jackson', 'martin', 'lee', 'perez', 'thompson'];
+
+        async function fetchWithTimeout(url, ms = 10000) {
+            const controller = new AbortController();
+            const timer = setTimeout(() => controller.abort(), ms);
+            try { return await fetch(url, { signal: controller.signal }); }
+            finally { clearTimeout(timer); }
+        }
+        function getDeletedIds(email) {
+            try { return new Set(JSON.parse(localStorage.getItem(`tempmail_deleted_${email}`) || '[]')); }
+            catch (e) { return new Set(); }
+        }
+
+        function escapeHtml(value) {
+            return String(value ?? '').replace(/[&<>"']/g, (c) => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            }[c]));
+        }
+
+        function showToast(message, type = 'info', duration = 3000) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.className = `fixed top-5 left-1/2 -translate-x-1/2 px-5 py-3 rounded-xl shadow-lg text-sm font-medium z-50 max-w-[90%] sm:max-w-md transition-opacity duration-300 ${type === 'success' ? 'bg-green-600' : type === 'error' ? 'bg-red-600' : 'bg-slate-800'} text-white`;
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, duration);
+        }
+
+        function showConfirm(message, title = 'Konfirmasi') {
+            return new Promise((resolve) => {
+                modalTitle.textContent = title;
+                modalMessage.textContent = message;
+                modalOverlay.classList.remove('hidden');
+                modalResolve = resolve;
+            });
+        }
+
+        function closeModal() {
+            modalOverlay.classList.add('hidden');
+            if (modalResolve) modalResolve(false);
+            modalResolve = null;
+        }
+
+        modalOverlay.addEventListener('click', (e) => {
+            if (e.target === modalOverlay) closeModal();
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !modalOverlay.classList.contains('hidden')) {
+                closeModal();
+            }
+        });
+
+        modalConfirm.addEventListener('click', () => {
+            modalOverlay.classList.add('hidden');
+            if (modalResolve) modalResolve(true);
+            modalResolve = null;
+        });
+
+        modalCancel.addEventListener('click', () => {
+            modalOverlay.classList.add('hidden');
+            if (modalResolve) modalResolve(false);
+            modalResolve = null;
+        });
+
+        function saveDraftAlias() {
+            const currentTypedAlias = inactiveInput.value;
+            localStorage.setItem('tm_draft_alias', currentTypedAlias);
+        }
+
+        function updateUIForAccount() {
+            if (currentEmail) {
+                currentEmailBox.classList.remove('hidden');
+                activeForm.classList.remove('hidden');
+                inactiveForm.classList.add('hidden');
+                const [alias, domain] = currentEmail.split('@');
+                activeInput.value = alias;
+                activeSelect.value = domain;
+                activeEmailDisplay.textContent = currentEmail;
+            } else {
+                currentEmailBox.classList.add('hidden');
+                activeForm.classList.add('hidden');
+                inactiveForm.classList.remove('hidden');
+                inactiveInput.value = localStorage.getItem('tm_draft_alias') || '';
+                activeEmailDisplay.textContent = 'Menunggu pengaturan...';
+            }
+        }
+
+        // Buat akun baru langsung tanpa konfirmasi
+        function createNewAccount() {
+            localStorage.removeItem('tm_active_alias');
+            localStorage.removeItem('tm_active_domain');
+            inactiveInput.value = '';
+            saveDraftAlias();
+            currentEmail = '';
+            if (fetchInterval) clearInterval(fetchInterval);
+            showSkeletonInbox();
+            document.getElementById('mailCount').textContent = '0';
+            updateUIForAccount();
+            showToast('Sesi direset. Silakan buat email baru.', 'info', 2000);
+        }
+
+        function confirmDeleteAccount() {
+            if (!currentEmail) {
+                showToast('Tidak ada akun aktif.', 'error', 2000);
+                return;
+            }
+            showConfirm('Hapus akun ini? Semua pesan akan hilang.').then((confirmed) => {
+                if (confirmed) {
+                    deleteAccount();
+                }
+            });
+        }
+
+        function deleteAccount() {
+            const storageKey = `tempmail_data_${currentEmail}`;
+            localStorage.removeItem(storageKey);
+            localStorage.removeItem('tm_active_alias');
+            localStorage.removeItem('tm_active_domain');
+            inactiveInput.value = '';
+            saveDraftAlias();
+            currentEmail = '';
+            if (fetchInterval) clearInterval(fetchInterval);
+            showSkeletonInbox();
+            document.getElementById('mailCount').textContent = '0';
+            updateUIForAccount();
+            showToast('Akun dan semua pesan telah dihapus.', 'success', 2000);
+        }
+
+        function deleteMessage(messageId, event) {
+            event.stopPropagation();
+            showConfirm('Hapus pesan ini?').then((confirmed) => {
+                if (confirmed) {
+                    const index = globalMessages.findIndex(msg => msg.id === messageId);
+                    if (index !== -1) {
+                        globalMessages.splice(index, 1);
+                        const deleted = getDeletedIds(currentEmail);
+                        deleted.add(messageId);
+                        localStorage.setItem(`tempmail_deleted_${currentEmail}`, JSON.stringify([...deleted]));
+                        const storageKey = `tempmail_data_${currentEmail}`;
+                        localStorage.setItem(storageKey, JSON.stringify(globalMessages));
+                        renderMessages(globalMessages);
+                        showToast('Pesan dihapus.', 'success', 2000);
+                    } else {
+                        showToast('Pesan tidak ditemukan.', 'error', 2000);
+                    }
+                }
+            });
+        }
+
+        function generateRandomAlias() {
+            const firstName = firstNames[Math.floor(Math.random() * firstNames.length)];
+            const lastName = lastNames[Math.floor(Math.random() * lastNames.length)];
+            const number = Math.floor(Math.random() * 9000) + 1000;
+            const separators = ['.', '_', ''];
+            const sep = separators[Math.floor(Math.random() * separators.length)];
+            return `${firstName}${sep}${lastName}${number}`;
+        }
+
+        function randomAlias() {
+            const domain = inactiveSelect.value;
+            if (!domain) {
+                showToast('Pilih domain terlebih dahulu.', 'error', 3000);
+                return;
+            }
+            const randomStr = generateRandomAlias();
+            inactiveInput.value = randomStr;
+            saveDraftAlias();
+            setCustomEmail();
+        }
+
+        function restoreSession() {
+            const activeAlias = localStorage.getItem('tm_active_alias');
+            const activeDomain = localStorage.getItem('tm_active_domain');
+            const draftAlias = localStorage.getItem('tm_draft_alias');
+
+            if (activeAlias && activeDomain) {
+                const restoredDomain = MAIL_DOMAINS.includes(activeDomain) ? activeDomain : MAIL_DOMAIN;
+                if (activeDomain !== restoredDomain) {
+                    localStorage.setItem('tm_active_domain', restoredDomain);
+                    showToast(`Domain email diperbarui menjadi @${restoredDomain}.`, 'info', 4000);
+                }
+                if (true) {
+                    currentEmail = `${activeAlias}@${restoredDomain}`;
+                    activeInput.value = activeAlias;
+                    activeSelect.value = restoredDomain;
+                    activeEmailDisplay.textContent = currentEmail;
+                    
+                    showSkeletonInbox();
+                    fetchMessages();
+                    if (fetchInterval) clearInterval(fetchInterval);
+                    fetchInterval = setInterval(fetchMessages, 10000);
+                    updateUIForAccount();
+                } else {
+                    localStorage.removeItem('tm_active_alias');
+                    localStorage.removeItem('tm_active_domain');
+                    showToast('Domain sebelumnya tidak tersedia. Silakan buat email baru.', 'error', 4000);
+                    inactiveInput.value = draftAlias || '';
+                    updateUIForAccount();
+                }
+            } else {
+                inactiveInput.value = draftAlias || '';
+                updateUIForAccount();
+            }
+        }
+
+        function getInitials(name) {
+            if (!name || name === 'Pengirim Tidak Diketahui') return '?';
+            return name.charAt(0).toUpperCase();
+        }
+
+        function parseSenderInfo(senderData) {
+            let name = 'Pengirim Tidak Diketahui';
+            let email = '';
+            if (typeof senderData === 'string') {
+                const match = senderData.match(/(.*?)<(.+?)>/);
+                if (match) {
+                    name = match[1].replace(/"/g, '').trim() || match[2].trim();
+                    email = `<${match[2].trim()}>`;
+                } else {
+                    name = senderData;
+                    email = '';
+                }
+            } else if (senderData && typeof senderData === 'object') {
+                name = senderData.name || 'Pengirim Tidak Diketahui';
+                email = senderData.email || '';
+            }
+            return { name, email };
+        }
+
+        function getMessageBody(msg) {
+            if (!msg) return '';
+            let content = msg.html || msg.body || msg.text || msg.content || msg.message || msg.data || msg.htmlBody || msg.textBody;
+            if (typeof content === 'object') content = content.html || content.text || content.content || JSON.stringify(content);
+            if (content) return content;
+            return 'Isi pesan belum dimuat. Ketuk Segarkan lalu buka kembali pesan ini.';
+        }
+
+        function getTextPreview(msg) {
+            let content = msg.text || msg.textBody || msg.body || '';
+            if (!content) {
+                const html = msg.html || msg.content || '';
+                if (html) {
+                    const parsed = new DOMParser().parseFromString(String(html), 'text/html');
+                    content = parsed.body ? (parsed.body.textContent || '') : '';
+                }
+            }
+            return content.replace(/\s+/g, ' ').trim();
+        }
+
+        function generateMessageId(msg) {
+            const from = msg.from || msg.sender_name || msg.sender || '';
+            const subject = msg.subject || '';
+            const date = msg.date || msg.created_at || '';
+            const raw = `${from}|${subject}|${date}`;
+            return btoa(encodeURIComponent(raw)).replace(/=/g, '');
+        }
+
+        function assignMessageId(msg) {
+            if (!msg.id) {
+                msg.id = generateMessageId(msg);
+            }
+            return msg;
+        }
+
+        function sortMessages(messages) {
+            return messages.sort((a, b) => {
+                const dateA = new Date(a.date || a.created_at || 0);
+                const dateB = new Date(b.date || b.created_at || 0);
+                const timeA = isNaN(dateA) ? 0 : dateA.getTime();
+                const timeB = isNaN(dateB) ? 0 : dateB.getTime();
+                return timeB - timeA;
+            });
+        }
+
+        function mergeMessages(existing, incoming) {
+            const map = new Map();
+            existing.forEach(msg => map.set(msg.id, msg));
+            incoming.forEach(msg => {
+                msg = assignMessageId(msg);
+                map.set(msg.id, msg);
+            });
+            return sortMessages(Array.from(map.values()));
+        }
+
+        // Domain tetap InboxKitten: langsung terisi, tidak menunggu API daftar domain.
+        function fetchDomains() {
+            [inactiveSelect, activeSelect].forEach((select) => {
+                select.innerHTML = '';
+                MAIL_DOMAINS.forEach((domain) => {
+                    const option = document.createElement('option');
+                    option.value = domain;
+                    option.textContent = domain;
+                    option.selected = domain === MAIL_DOMAIN;
+                    select.appendChild(option);
+                });
+            });
+            restoreSession();
+        }
+
+        async function setCustomEmail() {
+            let alias = inactiveInput.value.trim();
+            const domain = inactiveSelect.value;
+
+            if (!domain) {
+                showToast('Pilih domain terlebih dahulu.', 'error', 3000);
+                return;
+            }
+
+            if (!alias) {
+                showToast('Harap masukkan username terlebih dahulu.', 'error', 3000);
+                return;
+            }
+
+            if (alias.length < 4) {
+                showToast('Username minimal 4 karakter.', 'error', 3000);
+                return;
+            }
+
+            alias = alias.replace(/[^a-zA-Z0-9._-]/g, "").toLowerCase();
+            inactiveInput.value = alias;
+
+            if (domain === 'guerrillamailblock.com') {
+                try {
+                    const res = await fetchWithTimeout(`${GUERRILLA_API}?f=set_email_user&email_user=${encodeURIComponent(alias)}&lang=en`);
+                    const data = await res.json();
+                    if (!data.sid_token) throw new Error('Guerrilla session error');
+                    localStorage.setItem(`tm_guerrilla_sid_${alias}@${domain}`, data.sid_token);
+                } catch (e) {
+                    showToast('Gagal menghubungi Guerrilla Mail. Coba lagi atau pilih domain lain.', 'error', 4000);
+                    return;
+                }
+            }
+            currentEmail = `${alias}@${domain}`;
+            activeEmailDisplay.textContent = currentEmail;
+
+            localStorage.setItem('tm_active_alias', alias);
+            localStorage.setItem('tm_active_domain', domain);
+            localStorage.setItem('tm_draft_alias', alias);
+
+            showToast(`Email ${currentEmail} diaktifkan`, 'success', 2000);
+
+            showSkeletonInbox();
+            fetchMessages();
+            clearInterval(fetchInterval);
+            fetchInterval = setInterval(fetchMessages, 10000);
+            
+            updateUIForAccount();
+        }
+
+        async function fetchMessages() {
+            if (!currentEmail) return;
+            const btnRefresh = document.getElementById('refreshIcon');
+            if (btnRefresh) btnRefresh.classList.add('animate-spin');
+            const storageKey = `tempmail_data_${currentEmail}`;
+            const alias = currentEmail.split('@')[0];
+            const domain = currentEmail.split('@')[1];
+            try {
+                if (domain === 'guerrillamailblock.com' || GRABMAIL_DOMAINS.includes(domain)) {
+                    const deleted = getDeletedIds(currentEmail);
+                    let apiMessages = [];
+                    if (domain === 'guerrillamailblock.com') {
+                        let sid = localStorage.getItem(`tm_guerrilla_sid_${currentEmail}`);
+                        if (!sid) {
+                            const sres = await fetchWithTimeout(`${GUERRILLA_API}?f=set_email_user&email_user=${encodeURIComponent(alias)}&lang=en`);
+                            const sdata = await sres.json();
+                            sid = sdata.sid_token;
+                            if (sid) localStorage.setItem(`tm_guerrilla_sid_${currentEmail}`, sid);
+                        }
+                        const res = await fetchWithTimeout(`${GUERRILLA_API}?f=check_email&seq=0&sid_token=${encodeURIComponent(sid || '')}`);
+                        const data = await res.json();
+                        apiMessages = (data.list || []).map((m) => ({
+                            id: `g-${m.mail_id}`, guerrillaId: m.mail_id,
+                            from: m.mail_from || '', subject: m.mail_subject || '(Tanpa Subjek)',
+                            date: m.mail_date || '', created_at: m.mail_timestamp ? new Date(m.mail_timestamp * 1000).toISOString() : '',
+                            text: (m.mail_excerpt || '').replace(/\s+/g, ' ').trim()
+                        }));
+                    } else {
+                        const res = await fetchWithTimeout(`${GRABMAIL_API}/mailbox?address=${encodeURIComponent(currentEmail)}`);
+                        if (!res.ok) throw new Error('GrabMail list error');
+                        const data = await res.json();
+                        apiMessages = (data.messages || []).map((m) => ({
+                            id: `grab-${m.id}`, grabId: m.id,
+                            from: m.from || '', subject: m.subject || '(Tanpa Subjek)',
+                            date: m.date ? new Date(m.date).toLocaleString('id-ID', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : '',
+                            created_at: m.date || '', text: ''
+                        }));
+                    }
+                    apiMessages = apiMessages.filter((m) => !deleted.has(m.id));
+                    const saved = localStorage.getItem(storageKey);
+                    const existingMessages = saved ? JSON.parse(saved) : [];
+                    globalMessages = mergeMessages(existingMessages.filter((m) => !deleted.has(m.id)), apiMessages);
+                    localStorage.setItem(storageKey, JSON.stringify(globalMessages));
+                    renderMessages(globalMessages);
+                    return;
+                }
+                const response = await fetchWithTimeout(`${MAIL_API_BASE}/list?recipient=${encodeURIComponent(alias)}`);
+                if (!response.ok) throw new Error('InboxKitten list error');
+                const data = await response.json();
+                const deleted = getDeletedIds(currentEmail);
+                const apiMessages = (Array.isArray(data) ? data : [])
+                    .filter((item) => (item.recipient || '').toLowerCase() === currentEmail.toLowerCase())
+                    .map((item) => {
+                        const headers = (item.message && item.message.headers) || {};
+                        const region = item.storage && item.storage.region;
+                        const key = item.storage && item.storage.key;
+                        const ts = item.timestamp ? item.timestamp * 1000 : 0;
+                        return {
+                            id: `${region}-${key}`,
+                            region, key,
+                            from: headers.from || '',
+                            subject: headers.subject || '(Tanpa Subjek)',
+                            date: ts ? new Date(ts).toLocaleString('id-ID', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : '',
+                            created_at: ts ? new Date(ts).toISOString() : '',
+                            text: ''
+                        };
+                    })
+                    .filter((msg) => msg.key && !deleted.has(msg.id));
+                const saved = localStorage.getItem(storageKey);
+                const existingMessages = saved ? JSON.parse(saved) : [];
+                globalMessages = mergeMessages(existingMessages.filter((m) => !deleted.has(m.id)), apiMessages);
+                localStorage.setItem(storageKey, JSON.stringify(globalMessages));
+                renderMessages(globalMessages);
+            } catch (error) {
+                console.error('Fetch error:', error);
+                showToast('Gagal mengambil pesan. Menggunakan data lokal.', 'error', 3000);
+                const saved = localStorage.getItem(storageKey);
+                globalMessages = saved ? sortMessages(JSON.parse(saved)) : [];
+                renderMessages(globalMessages);
+            } finally {
+                if (btnRefresh) setTimeout(() => btnRefresh.classList.remove('animate-spin'), 500);
+            }
+        }
+
+        function renderMessages(messages) {
+            const messageList = document.getElementById('messageList');
+            document.getElementById('mailCount').textContent = messages.length;
+
+            if (!Array.isArray(messages) || messages.length === 0) {
+                messageList.innerHTML = `
+                    <div class="p-10 text-center">
+                        <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-slate-100 mb-4">
+                            <svg class="w-8 h-8 text-slate-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                        </div>
+                        <p class="text-slate-500 font-medium">Belum ada email masuk.</p>
+                        <p class="text-slate-400 text-sm mt-1">Otomatis menyegarkan setiap 10 detik</p>
+                    </div>`;
+                return;
+            }
+
+            messageList.innerHTML = ''; 
+
+            messages.forEach((msg) => {
+                msg = assignMessageId(msg);
+                
+                const rawSender = msg.from || msg.sender_name || msg.sender;
+                const senderInfo = parseSenderInfo(rawSender);
+                const initial = getInitials(senderInfo.name);
+                
+                let bodyPreview = getTextPreview(msg);
+                if (bodyPreview.includes('DEBUG:')) bodyPreview = 'Klik untuk melihat pesan yang diformat khusus...';
+                if (bodyPreview.length > 100) bodyPreview = bodyPreview.substring(0, 100) + '...';
+
+                const msgDiv = document.createElement('div');
+                msgDiv.className = 'p-4 sm:p-5 hover:bg-blue-50/50 cursor-pointer transition-colors group flex gap-4 items-start';
+                msgDiv.setAttribute('role', 'button');
+                msgDiv.setAttribute('tabindex', '0');
+                msgDiv.setAttribute('aria-label', `Pesan dari ${senderInfo.name} dengan subjek ${msg.subject || 'tanpa subjek'}`);
+                msgDiv.dataset.id = msg.id;
+                msgDiv.onclick = () => openMessageDetail(msg.id);
+                msgDiv.onkeydown = (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        openMessageDetail(msg.id);
+                    }
+                };
+                
+                msgDiv.innerHTML = `
+                    <div class="w-10 h-10 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center font-bold shrink-0 mt-1">
+                        ${escapeHtml(initial)}
+                    </div>
+                    <div class="min-w-0 flex-grow">
+                        <div class="flex justify-between items-baseline mb-0.5">
+                            <h3 class="font-bold text-slate-800 truncate pr-2 group-hover:text-blue-600 transition-colors">${escapeHtml(senderInfo.name)}</h3>
+                            <span class="text-xs text-slate-500 whitespace-nowrap">${escapeHtml(msg.date || msg.created_at || '')}</span>
+                        </div>
+                        <h4 class="font-semibold text-slate-700 text-sm truncate mb-1 word-wrap-fix">${escapeHtml(msg.subject || '(Tanpa Subjek)')}</h4>
+                        <p class="text-slate-500 text-sm truncate">${escapeHtml(bodyPreview || '...')}</p>
+                    </div>
+                    <button type="button" class="delete-btn p-1 hover:bg-red-100 rounded-full transition-colors" aria-label="Hapus pesan">
+                        <svg class="w-5 h-5 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+                    </button>
+                `;
+                msgDiv.querySelector('.delete-btn').addEventListener('click', (event) => deleteMessage(msg.id, event));
+                messageList.appendChild(msgDiv);
+            });
+        }
+
+        function showSkeletonInbox() {
+            const messageList = document.getElementById('messageList');
+            let skeletonHTML = '';
+            for (let i = 0; i < 5; i++) {
+                skeletonHTML += `
+                    <div class="p-4 sm:p-5 flex gap-4 items-start">
+                        <div class="w-10 h-10 rounded-full skeleton shrink-0"></div>
+                        <div class="min-w-0 flex-grow space-y-2">
+                            <div class="flex justify-between">
+                                <div class="h-4 w-32 skeleton rounded"></div>
+                                <div class="h-3 w-16 skeleton rounded"></div>
+                            </div>
+                            <div class="h-3 w-3/4 skeleton rounded"></div>
+                            <div class="h-3 w-full skeleton rounded"></div>
+                        </div>
+                    </div>
+                `;
+            }
+            messageList.innerHTML = skeletonHTML;
+        }
+
+        function showSkeletonDetail() {
+            document.getElementById('detailSubject').textContent = 'Memuat...';
+            document.getElementById('detailFromName').textContent = '...';
+            document.getElementById('detailFromEmail').textContent = '...';
+            document.getElementById('detailDate').textContent = '...';
+            document.getElementById('detailAvatar').textContent = '?';
+            document.getElementById('detailBody').innerHTML = '<div class="flex justify-center items-center h-40"><div class="spinner"></div></div>';
+        }
+        
+        async function openMessageDetail(messageId) {
+            const msg = globalMessages.find(m => m.id === messageId);
+            if (!msg) {
+                showToast('Pesan tidak ditemukan.', 'error', 2000);
+                return;
+            }
+
+            showSkeletonDetail();
+
+            const senderInfo = parseSenderInfo(msg.from || msg.sender_name || msg.sender);
+
+            document.getElementById('detailSubject').textContent = msg.subject || '(Tanpa Subjek)';
+            document.getElementById('detailFromName').textContent = senderInfo.name;
+            document.getElementById('detailFromEmail').textContent = senderInfo.email;
+            document.getElementById('detailDate').textContent = msg.date || msg.created_at || '';
+            document.getElementById('detailAvatar').textContent = getInitials(senderInfo.name);
+            
+            let bodyContent = msg.html || '';
+            if (!bodyContent && msg.guerrillaId) {
+                try {
+                    const sid = localStorage.getItem(`tm_guerrilla_sid_${currentEmail}`) || '';
+                    const res = await fetchWithTimeout(`${GUERRILLA_API}?f=fetch_email&email_id=${encodeURIComponent(msg.guerrillaId)}&sid_token=${encodeURIComponent(sid)}`, 15000);
+                    const data = await res.json();
+                    bodyContent = data.mail_body || '';
+                    if (bodyContent) { msg.html = bodyContent; localStorage.setItem(`tempmail_data_${currentEmail}`, JSON.stringify(globalMessages)); }
+                } catch (e) { bodyContent = 'Isi pesan gagal dimuat. Periksa koneksi Anda, lalu kembali dan buka lagi pesan ini.'; }
+            }
+            if (!bodyContent && msg.grabId) {
+                try {
+                    const res = await fetchWithTimeout(`${GRABMAIL_API}/message/${encodeURIComponent(msg.grabId)}?mailbox=${encodeURIComponent(currentEmail)}`, 15000);
+                    if (!res.ok) throw new Error('GrabMail message error');
+                    const data = await res.json();
+                    bodyContent = data.html || data.text || '';
+                    if (bodyContent) { msg.html = bodyContent; localStorage.setItem(`tempmail_data_${currentEmail}`, JSON.stringify(globalMessages)); }
+                } catch (e) { bodyContent = 'Isi pesan gagal dimuat. Periksa koneksi Anda, lalu kembali dan buka lagi pesan ini.'; }
+            }
+            if (!bodyContent && msg.region && msg.key) {
+                try {
+                    const res = await fetchWithTimeout(`${MAIL_API_BASE}/getHtml?region=${encodeURIComponent(msg.region)}&key=${encodeURIComponent(msg.key)}`, 15000);
+                    if (!res.ok) throw new Error('InboxKitten getHtml error');
+                    bodyContent = await res.text();
+                    msg.html = bodyContent;
+                    localStorage.setItem(`tempmail_data_${currentEmail}`, JSON.stringify(globalMessages));
+                } catch (e) {
+                    bodyContent = 'Isi pesan gagal dimuat. Periksa koneksi Anda, lalu kembali dan buka lagi pesan ini.';
+                }
+            }
+            if (!bodyContent) bodyContent = getMessageBody(msg);
+            const cleanBody = DOMPurify.sanitize(bodyContent);
+            
+            if (!/<[a-z][\s\S]*>/i.test(cleanBody) && !cleanBody.includes('DEBUG:')) {
+                document.getElementById('detailBody').innerHTML = `<pre class="word-wrap-fix whitespace-pre-wrap font-inherit text-sm sm:text-base">${cleanBody}</pre>`;
+            } else {
+                document.getElementById('detailBody').innerHTML = cleanBody;
+            }
+
+            document.getElementById('mainView').classList.add('hidden');
+            document.getElementById('messageDetailView').classList.remove('hidden');
+
+            window.scrollTo(0, 0); 
+            clearInterval(fetchInterval);
+        }
+
+        function backToInbox() {
+            document.getElementById('messageDetailView').classList.add('hidden');
+            document.getElementById('mainView').classList.remove('hidden');
+
+            window.scrollTo(0, 0);
+            showSkeletonInbox();
+            fetchMessages();
+            fetchInterval = setInterval(fetchMessages, 10000);
+        }
+
+        function copyEmail() {
+            if (!currentEmail) {
+                showToast('Aktifkan email terlebih dahulu!', 'error', 3000);
+                return;
+            }
+            navigator.clipboard.writeText(currentEmail).then(() => {
+                showToast(`Berhasil disalin: ${currentEmail}`, 'success', 2000);
+            }).catch(() => {
+                showToast('Gagal menyalin, coba manual', 'error', 3000);
+            });
+        }
+
+        const menuButton = document.getElementById('menuButton');
+        const menuDropdown = document.getElementById('menuDropdown');
+
+        menuButton.addEventListener('click', (e) => {
+            e.stopPropagation();
+            menuDropdown.classList.toggle('hidden');
+        });
+
+        document.addEventListener('click', (e) => {
+            if (!menuButton.contains(e.target) && !menuDropdown.contains(e.target)) {
+                menuDropdown.classList.add('hidden');
+            }
+        });
+
+        window.addEventListener('beforeunload', function() {
+            if (fetchInterval) clearInterval(fetchInterval);
+        });
+
+        fetchDomains();
+    </script>
 </body>
 </html>
