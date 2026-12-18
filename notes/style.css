@@ -90,3 +90,28 @@ footer a{color:#486581;text-decoration:none;margin-right:16px}
  .status-text{text-align:left}
 }
 @media(max-width:980px){.notes-side{display:none}}
+
+/* Editor first, tutorial below */
+.notes-tutorial{max-width:1180px;margin:8px auto 0;padding:0 28px 64px}
+.tutorial-head{max-width:680px;margin-bottom:24px}
+.tutorial-kicker{margin:0 0 8px;color:#635bff;font-size:12px;font-weight:800;letter-spacing:.16em}
+.tutorial-head h2{margin:0;color:var(--navy);font-size:28px;letter-spacing:-.02em}
+.tutorial-head p{color:var(--muted);margin:8px 0 0}
+.tutorial-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.tutorial-grid article{background:#fff;border:1px solid var(--line);border-top:3px solid #635bff;border-radius:12px;padding:24px}
+.tutorial-num{color:#635bff;font-size:13px;font-weight:800;letter-spacing:.12em}
+.tutorial-grid h3,.tutorial-notes h3{margin:10px 0 7px;color:var(--navy);font-size:16px}
+.tutorial-grid p,.tutorial-notes p{margin:0;color:var(--muted);font-size:14px}
+.tutorial-notes{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:18px;background:#0a2540;border-radius:12px;padding:26px}
+.tutorial-notes h3{color:#fff;margin-top:0}.tutorial-notes p{color:#b9c8da}
+@media(min-width:981px){
+ .notes-layout{grid-template-columns:minmax(0,1fr)}
+ .notes-side{display:none}
+ .container{padding:38px 44px}
+ #content{min-height:300px}
+}
+@media(max-width:980px){
+ .notes-tutorial{padding:0 12px 44px}
+ .tutorial-grid,.tutorial-notes{grid-template-columns:1fr}
+ .tutorial-head h2{font-size:23px}
+}
