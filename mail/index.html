@@ -113,6 +113,7 @@ main{max-width:1160px!important;padding:28px 24px 64px!important}
 #randomBtn{background:#fff!important;color:var(--navy)!important;border:1px solid #bcccdc}
 #randomBtn:hover{border-color:var(--blue);color:var(--blue)!important}
 #createBtn:active,#randomBtn:active{transform:scale(.985)}
+.current-email.hidden{display:none}
 .current-email{margin-top:20px;background:#f0f7ff;border:1px solid #c7def7;border-radius:11px;padding:16px}
 .current-email .label{font-size:11.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:#175a9c}
 #activeEmailDisplay{color:var(--navy);font-size:17px;margin:4px 0 13px;word-break:break-all}
@@ -203,9 +204,9 @@ footer a{color:#486581;text-decoration:none;margin-right:16px}
                 <!-- Active form -->
                 <div id="activeForm" class="hidden space-y-3">
                     <div class="flex bg-slate-50 border-2 border-slate-200 rounded-xl focus-within:border-blue-500 focus-within:ring-4 focus-within:ring-blue-50 overflow-hidden">
-                        <input type="text" id="customAliasActive" class="px-4 py-3 w-full bg-transparent text-slate-800 text-lg font-medium focus:outline-none" placeholder="Nama pengguna" disabled>
+                        <input type="text" id="customAliasActive" class="px-3 py-3 w-full min-w-0 bg-transparent text-slate-800 text-lg font-medium focus:outline-none" placeholder="Nama pengguna" disabled>
                         <div class="flex items-center px-3 text-slate-400 font-bold bg-slate-100 border-l border-slate-200">@</div>
-                        <select id="domainSelectActive" class="px-3 py-3 w-full max-w-[150px] sm:max-w-[200px] bg-slate-100 text-slate-700 font-medium focus:outline-none" disabled>
+                        <select id="domainSelectActive" class="px-2 py-3 w-full max-w-[168px] sm:max-w-[200px] bg-slate-100 text-slate-700 text-[15px] font-medium focus:outline-none" disabled>
                             <option value="" disabled>Pilih domain</option>
                         </select>
                     </div>
@@ -225,7 +226,7 @@ footer a{color:#486581;text-decoration:none;margin-right:16px}
                 </div>
 
                 <!-- Active email display -->
-                <div class="current-email">
+                <div class="current-email hidden" id="currentEmailBox">
                     <div>
                         <span class="label">Langkah 2 · Salin alamat Anda</span>
                         <span id="activeEmailDisplay" class="font-bold text-slate-800 text-lg sm:text-xl word-wrap-fix block">Menunggu pengaturan...</span>
@@ -309,6 +310,7 @@ footer a{color:#486581;text-decoration:none;margin-right:16px}
         const activeInput = document.getElementById('customAliasActive');
         const activeSelect = document.getElementById('domainSelectActive');
         const activeEmailDisplay = document.getElementById('activeEmailDisplay');
+        const currentEmailBox = document.getElementById('currentEmailBox');
 
         // Modal elements
         const modalOverlay = document.getElementById('modalOverlay');
@@ -393,6 +395,7 @@ footer a{color:#486581;text-decoration:none;margin-right:16px}
 
         function updateUIForAccount() {
             if (currentEmail) {
+                currentEmailBox.classList.remove('hidden');
                 activeForm.classList.remove('hidden');
                 inactiveForm.classList.add('hidden');
                 const [alias, domain] = currentEmail.split('@');
@@ -400,6 +403,7 @@ footer a{color:#486581;text-decoration:none;margin-right:16px}
                 activeSelect.value = domain;
                 activeEmailDisplay.textContent = currentEmail;
             } else {
+                currentEmailBox.classList.add('hidden');
                 activeForm.classList.add('hidden');
                 inactiveForm.classList.remove('hidden');
                 inactiveInput.value = localStorage.getItem('tm_draft_alias') || '';
