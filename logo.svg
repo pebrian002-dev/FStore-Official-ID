@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 372 104" role="img" aria-label="FStore Mail">
+  <rect x="2" y="2" width="100" height="100" rx="24" fill="#0a2540"/>
+  <rect x="22" y="34" width="60" height="38" rx="6" fill="none" stroke="#ffffff" stroke-width="6"/>
+  <path d="M25 38 L52 58 L79 38" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="82" cy="24" r="9" fill="#635bff" stroke="#ffffff" stroke-width="4"/>
+  <text x="122" y="68" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="52" font-weight="800" letter-spacing="-1.5" fill="#0a2540">FStore<tspan dx="10" fill="#635bff">Mail</tspan></text>
+</svg>
