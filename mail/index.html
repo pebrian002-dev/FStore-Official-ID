@@ -237,7 +237,7 @@ footer a{color:#486581;text-decoration:none;margin-right:16px}
                         <span>Salin Email</span>
                     </button>
                 </div>
-                <p class="privacy-note">Gunakan dengan bijak. Jangan memakai email sementara untuk akun penting atau data sensitif.</p>
+                <p class="privacy-note">Kotak masuk bersifat publik: siapa pun yang tahu alamatnya dapat membaca pesannya, dan pesan hanya tersimpan sementara. Jangan memakai email ini untuk akun penting atau data sensitif.</p>
             </section>
 
             <!-- Inbox -->
@@ -292,11 +292,11 @@ footer a{color:#486581;text-decoration:none;margin-right:16px}
     <div><a href="../">Garansi</a><a href="../toko/">Toko</a><a href="../2fa/">2FA</a><a href="../decode/">Decoder</a><a href="../notes/">Notes</a></div></div></footer>
 
     <script>
-        // PERINGATAN: kunci di frontend selalu dapat dilihat pengunjung.
-        // Jika kunci ini rahasia/berbayar, rotasi kunci dan pindahkan panggilan API ke backend.
-        const API_KEY = 'lapannoldua';
-        const DOMAINS_API = `https://citayam.com/api/domains/${API_KEY}`;
-        const MESSAGES_API_BASE = `https://citayam.com/api/messages/`;
+        // Penyedia email sementara: InboxKitten (API publik, tanpa kunci).
+        // Daftar pesan: GET /api/v1/mail/list?recipient=<nama>
+        // Isi pesan:    GET /api/v1/mail/getHtml?region=<region>&key=<key>
+        const MAIL_DOMAIN = 'inboxkitten.com';
+        const MAIL_API_BASE = 'https://inboxkitten.com/api/v1/mail';
 
         let currentEmail = '';
         let globalMessages = [];
@@ -322,8 +322,16 @@ footer a{color:#486581;text-decoration:none;margin-right:16px}
         const firstNames = ['john', 'jane', 'mike', 'sarah', 'david', 'lisa', 'alex', 'emma', 'chris', 'anna', 'peter', 'linda', 'kevin', 'nina', 'brian', 'amanda', 'steve', 'laura', 'daniel', 'rachel'];
         const lastNames = ['smith', 'johnson', 'williams', 'brown', 'jones', 'garcia', 'miller', 'davis', 'rodriguez', 'martinez', 'wilson', 'anderson', 'taylor', 'thomas', 'moore', 'jackson', 'martin', 'lee', 'perez', 'thompson'];
 
-        const DOMAIN_CACHE_KEY = 'tm_domains_cache';
-        const DOMAIN_CACHE_EXPIRY = 60 * 60 * 1000; // 1 jam
+        async function fetchWithTimeout(url, ms = 10000) {
+            const controller = new AbortController();
+            const timer = setTimeout(() => controller.abort(), ms);
+            try { return await fetch(url, { signal: controller.signal }); }
+            finally { clearTimeout(timer); }
+        }
+        function getDeletedIds(email) {
+            try { return new Set(JSON.parse(localStorage.getItem(`tempmail_deleted_${email}`) || '[]')); }
+            catch (e) { return new Set(); }
+        }
 
         function escapeHtml(value) {
             return String(value ?? '').replace(/[&<>"']/g, (c) => ({
@@ -447,6 +455,9 @@ footer a{color:#486581;text-decoration:none;margin-right:16px}
                     const index = globalMessages.findIndex(msg => msg.id === messageId);
                     if (index !== -1) {
                         globalMessages.splice(index, 1);
+                        const deleted = getDeletedIds(currentEmail);
+                        deleted.add(messageId);
+                        localStorage.setItem(`tempmail_deleted_${currentEmail}`, JSON.stringify([...deleted]));
                         const storageKey = `tempmail_data_${currentEmail}`;
                         localStorage.setItem(storageKey, JSON.stringify(globalMessages));
                         renderMessages(globalMessages);
@@ -485,13 +496,15 @@ footer a{color:#486581;text-decoration:none;margin-right:16px}
             const draftAlias = localStorage.getItem('tm_draft_alias');
 
             if (activeAlias && activeDomain) {
-                const domainExists = Array.from(inactiveSelect.options).some(opt => opt.value === activeDomain) ||
-                                     Array.from(activeSelect.options).some(opt => opt.value === activeDomain);
-                
-                if (domainExists) {
-                    currentEmail = `${activeAlias}@${activeDomain}`;
+                if (activeDomain !== MAIL_DOMAIN) {
+                    // Penyedia lama diganti InboxKitten: nama yang sama, domain baru.
+                    localStorage.setItem('tm_active_domain', MAIL_DOMAIN);
+                    showToast(`Domain email diperbarui menjadi @${MAIL_DOMAIN}.`, 'info', 4000);
+                }
+                if (true) {
+                    currentEmail = `${activeAlias}@${MAIL_DOMAIN}`;
                     activeInput.value = activeAlias;
-                    activeSelect.value = activeDomain;
+                    activeSelect.value = MAIL_DOMAIN;
                     activeEmailDisplay.textContent = currentEmail;
                     
                     showSkeletonInbox();
@@ -541,7 +554,7 @@ footer a{color:#486581;text-decoration:none;margin-right:16px}
             let content = msg.html || msg.body || msg.text || msg.content || msg.message || msg.data || msg.htmlBody || msg.textBody;
             if (typeof content === 'object') content = content.html || content.text || content.content || JSON.stringify(content);
             if (content) return content;
-            return "<pre class='text-red-500 text-xs bg-red-50 p-4 rounded'>DEBUG:\n" + JSON.stringify(msg, null, 2) + "</pre>";
+            return 'Isi pesan belum dimuat. Ketuk Segarkan lalu buka kembali pesan ini.';
         }
 
         function getTextPreview(msg) {
@@ -591,86 +604,17 @@ footer a{color:#486581;text-decoration:none;margin-right:16px}
             return sortMessages(Array.from(map.values()));
         }
 
-        // Perbaikan fetchDomains dengan fallback yang lebih baik
-        async function fetchDomains() {
-            const populate = (domains) => {
-                // Pastikan domains adalah array
-                if (!Array.isArray(domains)) domains = [domains];
-                inactiveSelect.innerHTML = '<option value="" disabled selected>Pilih domain</option>';
-                activeSelect.innerHTML = '<option value="" disabled>Pilih domain</option>';
-                domains.forEach(domain => {
-                    const cleanDomain = domain.replace('@', '').trim();
-                    if (cleanDomain) {
-                        const option1 = document.createElement('option');
-                        option1.value = cleanDomain;
-                        option1.textContent = cleanDomain;
-                        inactiveSelect.appendChild(option1);
-                        
-                        const option2 = document.createElement('option');
-                        option2.value = cleanDomain;
-                        option2.textContent = cleanDomain;
-                        activeSelect.appendChild(option2);
-                    }
-                });
-                // Jika masih tidak ada opsi (selain placeholder), tambahkan domain cadangan
-                if (inactiveSelect.options.length <= 1) {
-                    const defaultDomains = ['citayam.com', 'mailinator.com', 'guerrillamail.com', 'temp-mail.org'];
-                    defaultDomains.forEach(domain => {
-                        const opt1 = document.createElement('option');
-                        opt1.value = domain;
-                        opt1.textContent = domain;
-                        inactiveSelect.appendChild(opt1);
-                        const opt2 = document.createElement('option');
-                        opt2.value = domain;
-                        opt2.textContent = domain;
-                        activeSelect.appendChild(opt2);
-                    });
-                }
-            };
-
-            // Cek cache
-            const cached = localStorage.getItem(DOMAIN_CACHE_KEY);
-            if (cached) {
-                try {
-                    const { domains, timestamp } = JSON.parse(cached);
-                    if (Date.now() - timestamp < DOMAIN_CACHE_EXPIRY && Array.isArray(domains) && domains.length) {
-                        populate(domains);
-                        restoreSession();
-                        return;
-                    }
-                } catch (e) {
-                    localStorage.removeItem(DOMAIN_CACHE_KEY);
-                }
-            }
-
-            // Ambil dari API
-            try {
-                const response = await fetch(DOMAINS_API);
-                if (!response.ok) throw new Error("Direct error");
-
-                const data = await response.json();
-                let domains = Array.isArray(data) ? data : (data.domains || data.data || (data.result ? data.result : null));
-                if (!domains) {
-                    // Coba ekstrak dari object.values
-                    if (data && typeof data === 'object') {
-                        domains = Object.values(data).flat().filter(v => typeof v === 'string');
-                    }
-                }
-                if (Array.isArray(domains) && domains.length > 0) {
-                    localStorage.setItem(DOMAIN_CACHE_KEY, JSON.stringify({ domains, timestamp: Date.now() }));
-                    populate(domains);
-                } else {
-                    throw new Error("Format API kosong");
-                }
-            } catch (error) {
-                console.error('Gagal mengambil domain API:', error);
-                showToast('Gagal memuat domain, menggunakan domain cadangan.', 'error', 4000);
-                // Gunakan domain cadangan
-                const fallbackDomains = ['citayam.com', 'mailinator.com', 'guerrillamail.com', 'temp-mail.org'];
-                populate(fallbackDomains);
-            } finally {
-                restoreSession();
-            }
+        // Domain tetap InboxKitten: langsung terisi, tidak menunggu API daftar domain.
+        function fetchDomains() {
+            [inactiveSelect, activeSelect].forEach((select) => {
+                select.innerHTML = '';
+                const option = document.createElement('option');
+                option.value = MAIL_DOMAIN;
+                option.textContent = MAIL_DOMAIN;
+                option.selected = true;
+                select.appendChild(option);
+            });
+            restoreSession();
         }
 
         function setCustomEmail() {
@@ -692,7 +636,7 @@ footer a{color:#486581;text-decoration:none;margin-right:16px}
                 return;
             }
 
-            alias = alias.replace(/[^a-zA-Z0-9.-]/g, "").toLowerCase();
+            alias = alias.replace(/[^a-zA-Z0-9._-]/g, "").toLowerCase();
             inactiveInput.value = alias;
 
             currentEmail = `${alias}@${domain}`;
@@ -714,29 +658,37 @@ footer a{color:#486581;text-decoration:none;margin-right:16px}
 
         async function fetchMessages() {
             if (!currentEmail) return;
-
             const btnRefresh = document.getElementById('refreshIcon');
             if (btnRefresh) btnRefresh.classList.add('animate-spin');
-            
             const storageKey = `tempmail_data_${currentEmail}`;
-
+            const alias = currentEmail.split('@')[0];
             try {
-                const apiUrl = `${MESSAGES_API_BASE}${currentEmail}/${API_KEY}`;
-                const response = await fetch(apiUrl);
-                if (!response.ok) throw new Error("Direct error");
-
+                const response = await fetchWithTimeout(`${MAIL_API_BASE}/list?recipient=${encodeURIComponent(alias)}`);
+                if (!response.ok) throw new Error('InboxKitten list error');
                 const data = await response.json();
-                let apiMessages = data.messages || data.data || data;
-
-                if (Array.isArray(apiMessages) && apiMessages.length > 0) {
-                    const saved = localStorage.getItem(storageKey);
-                    const existingMessages = saved ? JSON.parse(saved) : [];
-                    globalMessages = mergeMessages(existingMessages, apiMessages);
-                    localStorage.setItem(storageKey, JSON.stringify(globalMessages));
-                } else {
-                    const saved = localStorage.getItem(storageKey);
-                    globalMessages = saved ? sortMessages(JSON.parse(saved)) : [];
-                }
+                const deleted = getDeletedIds(currentEmail);
+                const apiMessages = (Array.isArray(data) ? data : [])
+                    .filter((item) => (item.recipient || '').toLowerCase() === currentEmail.toLowerCase())
+                    .map((item) => {
+                        const headers = (item.message && item.message.headers) || {};
+                        const region = item.storage && item.storage.region;
+                        const key = item.storage && item.storage.key;
+                        const ts = item.timestamp ? item.timestamp * 1000 : 0;
+                        return {
+                            id: `${region}-${key}`,
+                            region, key,
+                            from: headers.from || '',
+                            subject: headers.subject || '(Tanpa Subjek)',
+                            date: ts ? new Date(ts).toLocaleString('id-ID', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : '',
+                            created_at: ts ? new Date(ts).toISOString() : '',
+                            text: ''
+                        };
+                    })
+                    .filter((msg) => msg.key && !deleted.has(msg.id));
+                const saved = localStorage.getItem(storageKey);
+                const existingMessages = saved ? JSON.parse(saved) : [];
+                globalMessages = mergeMessages(existingMessages.filter((m) => !deleted.has(m.id)), apiMessages);
+                localStorage.setItem(storageKey, JSON.stringify(globalMessages));
                 renderMessages(globalMessages);
             } catch (error) {
                 console.error('Fetch error:', error);
@@ -843,7 +795,7 @@ footer a{color:#486581;text-decoration:none;margin-right:16px}
             document.getElementById('detailBody').innerHTML = '<div class="flex justify-center items-center h-40"><div class="spinner"></div></div>';
         }
         
-        function openMessageDetail(messageId) {
+        async function openMessageDetail(messageId) {
             const msg = globalMessages.find(m => m.id === messageId);
             if (!msg) {
                 showToast('Pesan tidak ditemukan.', 'error', 2000);
@@ -860,7 +812,19 @@ footer a{color:#486581;text-decoration:none;margin-right:16px}
             document.getElementById('detailDate').textContent = msg.date || msg.created_at || '';
             document.getElementById('detailAvatar').textContent = getInitials(senderInfo.name);
             
-            const bodyContent = getMessageBody(msg);
+            let bodyContent = msg.html || '';
+            if (!bodyContent && msg.region && msg.key) {
+                try {
+                    const res = await fetchWithTimeout(`${MAIL_API_BASE}/getHtml?region=${encodeURIComponent(msg.region)}&key=${encodeURIComponent(msg.key)}`, 15000);
+                    if (!res.ok) throw new Error('InboxKitten getHtml error');
+                    bodyContent = await res.text();
+                    msg.html = bodyContent;
+                    localStorage.setItem(`tempmail_data_${currentEmail}`, JSON.stringify(globalMessages));
+                } catch (e) {
+                    bodyContent = 'Isi pesan gagal dimuat. Periksa koneksi Anda, lalu kembali dan buka lagi pesan ini.';
+                }
+            }
+            if (!bodyContent) bodyContent = getMessageBody(msg);
             const cleanBody = DOMPurify.sanitize(bodyContent);
             
             if (!/<[a-z][\s\S]*>/i.test(cleanBody) && !cleanBody.includes('DEBUG:')) {
