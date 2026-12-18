@@ -59,3 +59,34 @@ footer a{color:#486581;text-decoration:none;margin-right:16px}
 .status-text{min-height:22px;margin:10px 0 0;text-align:center;font-weight:650;color:#b54708}
 .result-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
 @media(max-width:680px){.result-actions>*{flex:1}}
+
+/* Desktop workspace */
+@media(min-width:981px){
+ body{background:#f6f8fb}
+ .wrap{max-width:1180px;padding:38px 28px 64px}
+ .notes-layout{display:grid;grid-template-columns:330px minmax(0,1fr);gap:26px;align-items:start}
+ .notes-side{position:sticky;top:104px;background:#0a2540;color:#fff;border-radius:16px;padding:30px 28px;overflow:hidden}
+ .notes-side:before{content:"";position:absolute;right:-70px;top:-70px;width:190px;height:190px;border:34px solid rgba(99,91,255,.35);border-radius:50%}
+ .side-kicker{position:relative;margin:0 0 14px;color:#a5b4fc;font-size:12px;font-weight:800;letter-spacing:.16em}
+ .notes-side h2{position:relative;margin:0;font-size:30px;line-height:1.18;letter-spacing:-.025em}
+ .side-lead{position:relative;color:#c7d2e0;margin:14px 0 26px;font-size:14.5px}
+ .side-steps{position:relative;list-style:none;margin:0;padding:0;display:grid;gap:18px}
+ .side-steps li{display:flex;gap:13px;align-items:flex-start}
+ .side-steps span{flex:none;width:28px;height:28px;border-radius:50%;background:#635bff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800}
+ .side-steps strong{display:block;font-size:14.5px}
+ .side-steps small{color:#aebfd2;font-size:12.5px}
+ .side-note{position:relative;margin-top:28px;padding-top:20px;border-top:1px solid rgba(255,255,255,.16)}
+ .side-note strong{font-size:13.5px}.side-note p{margin:5px 0 0;color:#aebfd2;font-size:12.5px}
+ .container{border-radius:16px;padding:36px 40px;box-shadow:0 24px 50px -38px rgba(10,37,64,.45)}
+ .notes-icon{display:none}
+ .header h1{font-size:30px}
+ .header p{max-width:620px;margin-bottom:28px}
+ #title{border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;padding:8px 2px 14px;font-size:21px;font-weight:750}
+ #title:focus{outline:none;border-bottom-color:#635bff;box-shadow:0 1px 0 #635bff}
+ #content{min-height:340px;border:0;background:repeating-linear-gradient(transparent,transparent 31px,#edf1f6 32px);border-radius:0;padding:6px 2px;font-size:16px;line-height:32px}
+ #content:focus{outline:none;background-color:#fff}
+ button.primary-btn{width:auto;min-width:250px;padding:0 30px;background:#635bff}
+ button.primary-btn:hover{background:#5147e5}
+ .status-text{text-align:left}
+}
+@media(max-width:980px){.notes-side{display:none}}
