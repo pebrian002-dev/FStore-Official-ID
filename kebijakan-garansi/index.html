@@ -1,9 +1,230 @@
-<!DOCTYPE html>
-<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Kebijakan Garansi — FStore Official</title>
-<meta name="description" content="Kebijakan garansi FStore Official kini menjadi halaman utama fstore.web.id.">
-<link rel="canonical" href="https://fstore.web.id/">
-<meta http-equiv="refresh" content="0; url=../">
-<link rel="stylesheet" href="../assets/fstore.css"></head>
-<body><main class="fs-home"><section class="fs-hero"><span class="fs-eyebrow">FStore Official</span><h1>Kebijakan Garansi</h1><p>Halaman Kebijakan Garansi kini berada di halaman utama. Anda akan diarahkan otomatis.</p><div class="fs-hero-actions"><a class="fs-btn fs-btn-primary" href="../">Buka Kebijakan Garansi</a></div></section></main>
-<script src="../assets/fstore.js" defer></script></body></html>
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kebijakan Garansi - FStore Official</title>
+<meta name="description" content="Ketentuan garansi akun FStore Official, syarat klaim, pengecualian, dan kontak admin.">
+<link rel="canonical" href="https://fstore.web.id/kebijakan-garansi/">
+<link rel="icon" href="https://fstore.web.id/kebijakan-garansi/logo.png">
+<style>
+*{box-sizing:border-box}
+:root{--navy:#0f2a44;--text:#243b53;--muted:#627d98;--line:#d9e2ec;--blue:#0969da;--bg:#f7f9fb;--green:#128c4a}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:15.5px;line-height:1.7}
+a{color:var(--blue)}
+.header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
+.header-in{max-width:1160px;margin:auto;padding:12px 24px;display:flex;align-items:center;gap:30px}
+.logo{display:flex;align-items:center;gap:11px;color:var(--navy);text-decoration:none;min-width:0}
+.logo img{height:42px;width:auto;max-width:120px;object-fit:contain}
+.logo b{display:block;font-size:17px;line-height:1.15;white-space:nowrap}
+.logo span{font-size:11.5px;color:var(--muted);white-space:nowrap}
+.nav{margin-left:auto;display:flex;align-items:center;gap:24px;font-size:14px;font-weight:600}
+.nav a{color:#334e68;text-decoration:none;padding:8px 0}
+.nav a:hover,.nav a.active{color:var(--blue)}
+.nav .wa{background:var(--green);color:#fff;padding:8px 14px;border-radius:6px}
+.menu-btn{display:none;margin-left:auto;background:#fff;border:1px solid var(--line);border-radius:6px;padding:8px 12px;font:inherit;font-weight:700;color:var(--navy);cursor:pointer}
+.wrap{max-width:1160px;margin:auto;padding:34px 24px 64px}
+.path{font-size:13px;color:var(--muted);margin-bottom:20px}
+.path a{text-decoration:none}
+.layout{display:grid;grid-template-columns:220px minmax(0,760px);gap:56px;justify-content:center;align-items:start}
+.toc{position:sticky;top:92px;font-size:14px}
+.toc p{margin:0 0 10px;font-size:12px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.toc a{display:block;color:#486581;text-decoration:none;padding:6px 0 6px 12px;border-left:2px solid var(--line)}
+.toc a:hover{color:var(--blue);border-left-color:var(--blue)}
+.toc .services{margin-top:28px}
+article{background:#fff;border:1px solid var(--line);border-radius:8px;padding:42px 48px}
+h1{font-size:36px;line-height:1.15;letter-spacing:-.025em;color:var(--navy);margin:0 0 10px}
+.updated{font-size:13.5px;color:var(--muted);margin-bottom:24px}
+.lead{font-size:16.5px;margin:0 0 26px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:28px 0 8px}
+.fact{padding:16px 18px 16px 0}
+.fact+.fact{border-left:1px solid var(--line);padding-left:18px}
+.fact small{display:block;color:var(--muted);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px}
+.fact strong{color:var(--navy);font-size:15px}
+h2{font-size:21px;line-height:1.3;letter-spacing:-.01em;color:var(--navy);margin:38px 0 12px;scroll-margin-top:96px}
+p{margin:0 0 14px}
+ul,ol{margin:8px 0 16px;padding-left:23px}
+li{margin:6px 0}
+.note{background:#fff8e6;border-left:3px solid #d9a400;padding:13px 16px;margin:22px 0;color:#5c4a12}
+details{border-top:1px solid var(--line);padding:14px 0}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:700;color:var(--navy)}
+details p{margin:10px 0 2px}
+.contact{margin-top:38px;background:var(--navy);color:#dbeafe;border-radius:8px;padding:24px}
+.contact h2{color:#fff;margin:0 0 8px}
+.contact p{margin-bottom:16px}
+.contact a{display:inline-block;background:#fff;color:var(--navy);text-decoration:none;font-weight:800;padding:10px 16px;border-radius:6px}
+footer{background:#fff;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+.footer-in{max-width:1160px;margin:auto;padding:22px 24px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 28px}
+footer a{color:#486581;text-decoration:none;margin-right:16px}
+@media(max-width:900px){
+  .wrap{padding:26px 18px 52px}
+  .layout{grid-template-columns:minmax(0,760px);gap:18px}
+  .toc{position:static;background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 16px;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+  .toc::-webkit-scrollbar{display:none}
+  .toc p{display:none}
+  .toc a{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:6px 12px;margin-right:8px;background:#fff;font-size:13px}
+  .toc a:hover{border-color:var(--blue)}
+}
+@media(max-width:680px){
+  body{font-size:15px;padding-bottom:68px}
+  .header-in{padding:9px 14px;gap:12px}
+  .logo img{height:34px;max-width:105px}
+  .menu-btn{display:block;padding:8px 14px}
+  .nav{display:none;position:absolute;top:100%;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);padding:8px 16px 16px;flex-direction:column;align-items:stretch;gap:0;box-shadow:0 14px 24px rgba(15,42,68,.10);max-height:calc(100dvh - 58px);overflow:auto}
+  .nav.open{display:flex}
+  .nav a{padding:13px 2px;border-bottom:1px solid #eef2f6;font-size:15px}
+  .nav .wa{text-align:center;margin-top:12px;border:0;padding:12px}
+  .wrap{padding:18px 12px 36px}
+  .path{margin-bottom:12px;font-size:12.5px}
+  .layout{gap:12px}
+  .toc{padding:10px 12px;border-radius:8px}
+  .toc a{padding:6px 11px;font-size:12.5px}
+  article{padding:24px 18px;border-radius:8px}
+  h1{font-size:27px;margin-bottom:7px}
+  .updated{margin-bottom:18px}
+  .lead{font-size:15.5px;margin-bottom:20px}
+  .facts{grid-template-columns:repeat(3,1fr);margin:20px 0 4px}
+  .fact{padding:12px 10px 12px 0}
+  .fact+.fact{padding-left:10px}
+  .fact small{font-size:10px;line-height:1.35}
+  .fact strong{font-size:13px;line-height:1.4;display:block}
+  h2{font-size:19px;margin:30px 0 10px;scroll-margin-top:76px}
+  ul,ol{padding-left:21px}
+  .note{padding:12px 13px}
+  summary{padding:2px 0}
+  .contact{padding:20px 18px;margin-top:30px}
+  .contact a{display:block;text-align:center;padding:12px}
+  .mobile-claim{display:flex!important}
+  .footer-in{padding:18px 16px}
+}
+.mobile-claim{display:none;position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom));gap:10px;align-items:center}
+.mobile-claim div{flex:1;min-width:0}
+.mobile-claim b{display:block;color:var(--navy);font-size:13.5px;line-height:1.3}
+.mobile-claim span{font-size:12px;color:var(--muted)}
+.mobile-claim a{background:var(--green);color:#fff;text-decoration:none;font-weight:800;padding:11px 15px;border-radius:6px;white-space:nowrap}
+@media(max-width:380px){
+  .facts{grid-template-columns:1fr}
+  .fact{padding:11px 0}
+  .fact+.fact{border-left:0;border-top:1px solid var(--line);padding-left:0}
+  .fact strong{font-size:14px}
+  article{padding:22px 16px}
+  h1{font-size:25px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="header">
+  <div class="header-in">
+    <a class="logo" href="../" aria-label="FStore Official - Beranda"><img src="https://fstore.web.id/kebijakan-garansi/logo.png" alt="FStore Official"></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
+    <nav class="nav" id="main-nav" aria-label="Navigasi utama">
+      <a class="active" href="./">Garansi</a>
+      <a href="../toko/">Toko</a>
+      <a href="../">Mail</a>
+      <a href="../2fa/">2FA</a>
+      <a href="../decode/">Decoder</a>
+      <a href="../notes/">Notes</a>
+      <a class="wa" href="https://wa.me/6285133334542" target="_blank" rel="noopener noreferrer">WhatsApp Admin</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="path"><a href="../">Beranda</a> &rsaquo; Kebijakan Garansi</div>
+  <div class="layout">
+    <aside class="toc" aria-label="Daftar isi">
+      <p>Di halaman ini</p>
+      <a href="#ketentuan">Ketentuan garansi</a>
+      <a href="#klaim">Syarat klaim</a>
+      <a href="#pengecualian">Pengecualian</a>
+      <a href="#faq">Pertanyaan umum</a>
+      <a href="#kontak">Hubungi admin</a>
+      <p class="services">Layanan lain</p>
+      <a href="../toko/">Toko FStore</a>
+      <a href="../">FStore Mail</a>
+      <a href="../2fa/">2FA Authenticator</a>
+      <a href="../decode/">QR Decoder</a>
+      <a href="../notes/">Notes</a>
+    </aside>
+
+    <article>
+      <h1>Kebijakan Garansi</h1>
+      <div class="updated">Terakhir diperbarui pada 16 Februari 2026</div>
+      <p class="lead">Garansi ini berlaku untuk akun Twitter, Instagram, dan media sosial lain yang dibeli dari FStore Official. Baca ketentuan berikut sebelum melakukan pembelian agar klaim dapat diproses dengan benar.</p>
+
+      <div class="facts" aria-label="Ringkasan garansi">
+        <div class="fact"><small>Masa garansi</small><strong>1x24 jam</strong></div>
+        <div class="fact"><small>Berlaku untuk</small><strong>Login pertama</strong></div>
+        <div class="fact"><small>Bukti klaim</small><strong>Video screen recording</strong></div>
+      </div>
+
+      <h2 id="ketentuan">Ketentuan garansi</h2>
+      <p>Pembeli dapat mengajukan klaim apabila mengalami salah satu kendala berikut pada saat pertama kali login:</p>
+      <ul>
+        <li>data login yang diberikan salah atau tidak dapat digunakan;</li>
+        <li>akun terkunci (<em>locked</em>) saat pertama kali diakses;</li>
+        <li>muncul permintaan kode 2FA, tetapi kode cadangan tidak diberikan oleh penjual.</li>
+      </ul>
+      <div class="note"><strong>Penting:</strong> apabila terjadi kendala, jangan mengubah email, nomor HP, password, atau pengaturan 2FA sebelum admin memeriksa laporan Anda.</div>
+      <p>Garansi tidak berlaku setelah akun berhasil digunakan dan kemudian mengalami kendala akibat pemakaian pembeli.</p>
+
+      <h2 id="klaim">Syarat klaim</h2>
+      <ol>
+        <li>Laporan dikirim maksimal 1x24 jam sejak kendala ditemukan.</li>
+        <li>Sertakan video <em>screen recording</em> dari proses login sampai pesan error muncul.</li>
+        <li>Jangan mengubah data akun sebelum admin selesai memeriksa laporan.</li>
+        <li>Admin akan memeriksa bukti klaim sebelum menentukan perbaikan atau penggantian akun.</li>
+      </ol>
+
+      <h2 id="pengecualian">Pengecualian</h2>
+      <p>Garansi tidak berlaku untuk hal-hal berikut:</p>
+      <ul>
+        <li>akun dibatasi atau dinonaktifkan karena melanggar kebijakan platform;</li>
+        <li>pembeli telah mengganti email, nomor HP, password, atau memasang 2FA;</li>
+        <li>pembeli lupa password setelah akun berhasil digunakan;</li>
+        <li>akun dihubungkan ke aplikasi pihak ketiga yang tidak aman;</li>
+        <li>gangguan massal dari Twitter, Instagram, atau platform terkait;</li>
+        <li>klaim diajukan melewati batas waktu atau tanpa video bukti.</li>
+      </ul>
+      <p>Klaim palsu atau rekayasa bukti akan mengakibatkan pemblokiran permanen dan <em>blacklist</em> dari FStore Official. Dengan melakukan transaksi, pembeli dianggap menyetujui seluruh ketentuan di halaman ini.</p>
+
+      <h2 id="faq">Pertanyaan umum</h2>
+      <details>
+        <summary>Apakah garansi berlaku setelah akun berhasil login?</summary>
+        <p>Tidak. Garansi hanya mencakup kendala pada login pertama setelah akun dikirim.</p>
+      </details>
+      <details>
+        <summary>Apa yang harus dilakukan jika akun terkunci?</summary>
+        <p>Berhenti mengubah data akun, rekam proses login sampai pesan error terlihat, lalu kirimkan videonya kepada admin maksimal 1x24 jam sejak kendala ditemukan.</p>
+      </details>
+      <details>
+        <summary>Apakah akun yang memenuhi syarat langsung diganti?</summary>
+        <p>Admin memeriksa bukti terlebih dahulu. Akun yang memenuhi syarat akan dibantu perbaikan atau penggantian sesuai kondisi dan ketersediaan stok.</p>
+      </details>
+
+      <section class="contact" id="kontak">
+        <h2>Masih perlu bantuan?</h2>
+        <p>Siapkan video bukti dan detail pembelian, kemudian hubungi admin melalui WhatsApp di nomor +62 851-3333-4542.</p>
+        <a href="https://wa.me/6285133334542" target="_blank" rel="noopener noreferrer">Chat WhatsApp Admin</a>
+      </section>
+    </article>
+  </div>
+</main>
+
+<div class="mobile-claim"><div><b>Butuh klaim garansi?</b><span>Siapkan video bukti login</span></div><a href="https://wa.me/6285133334542" target="_blank" rel="noopener noreferrer">Chat Admin</a></div>
+<footer>
+  <div class="footer-in">
+    <div>&copy; 2026 FStore Official</div>
+    <div><a href="../toko/">Toko</a><a href="../">Mail</a><a href="../2fa/">2FA</a><a href="../decode/">Decoder</a><a href="../notes/">Notes</a><a href="https://x.com/F_StoreOfficial" target="_blank" rel="noopener noreferrer">Twitter/X</a></div>
+  </div>
+</footer>
+<script>
+  const button=document.querySelector('.menu-btn');
+  const nav=document.getElementById('main-nav');
+  button.addEventListener('click',()=>{const open=nav.classList.toggle('open');button.setAttribute('aria-expanded',String(open));});
+</script>
+</body>
+</html>
