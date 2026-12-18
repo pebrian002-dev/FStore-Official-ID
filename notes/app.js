@@ -21,7 +21,7 @@ function bytesToBase64(bytes) {
 
 // Catatan berpassword dienkripsi di browser sebelum dikirim ke Supabase.
 // Password tidak pernah disimpan, dan server hanya menerima ciphertext.
-async function encryptNote(title, content, password, meta) {
+async function encryptNote(title, content, password) {
     const encoder = new TextEncoder();
     const salt = crypto.getRandomValues(new Uint8Array(16));
     const iv = crypto.getRandomValues(new Uint8Array(12));
@@ -39,7 +39,7 @@ async function encryptNote(title, content, password, meta) {
         false,
         ['encrypt']
     );
-    const plaintext = encoder.encode(JSON.stringify({ title, content, meta }));
+    const plaintext = encoder.encode(JSON.stringify({ title, content }));
     const ciphertext = new Uint8Array(
         await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, plaintext)
     );
@@ -66,14 +66,14 @@ async function compressText(text) {
     return new Uint8Array(await new Response(stream).arrayBuffer());
 }
 
-async function buildEmbeddedLink(title, content, password, meta) {
+async function buildEmbeddedLink(title, content, password) {
     let mode, payload;
     if (password) {
         mode = 'e';
-        payload = await encryptNote(title, content, password, meta);
+        payload = await encryptNote(title, content, password);
     } else {
         mode = 'p';
-        payload = JSON.stringify({ title, content, meta });
+        payload = JSON.stringify({ title, content });
     }
     const compressed = await compressText(payload);
     const encoded = compressed
@@ -125,8 +125,6 @@ $('saveBtn').addEventListener('click', async () => {
     const title = $('title').value.trim() || 'Catatan tanpa judul';
     const content = $('content').value;
     const password = $('password').value || null;
-    const expiryVal = $('expiry') ? $('expiry').value : '0';
-    const meta = expiryVal === 'burn' ? { burn: true } : (Number(expiryVal) > 0 ? { exp: Date.now() + Number(expiryVal) * 1000 } : null);
     if (!content.trim()) {
         setStatus('Isi catatan masih kosong. Tulis dulu isinya, lalu buat link.');
         $('content').focus();
@@ -140,7 +138,7 @@ $('saveBtn').addEventListener('click', async () => {
     let embedded = false;
     try {
         const token = generateToken();
-        const storedContent = password ? await encryptNote(title, content, password, meta) : (meta ? 'META1:' + JSON.stringify({ meta, content }) : content);
+        const storedContent = password ? await encryptNote(title, content, password) : content;
         const storedTitle = password ? 'Catatan terenkripsi' : title;
         const { error } = await withTimeout(
             supabase.from('notes').insert([{ token, title: storedTitle, content: storedContent, password: null }]),
@@ -150,7 +148,7 @@ $('saveBtn').addEventListener('click', async () => {
         shareUrl = new URL(`view.html?token=${encodeURIComponent(token)}`, window.location.href).href;
     } catch (error) {
         console.warn('Server catatan tidak merespons, memakai link mandiri.', error);
-        shareUrl = await buildEmbeddedLink(title, content, password, meta);
+        shareUrl = await buildEmbeddedLink(title, content, password);
         embedded = true;
     } finally {
         btn.disabled = false;
