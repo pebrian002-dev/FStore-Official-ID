@@ -53,6 +53,18 @@ function base64UrlToBytes(text) {
     return base64ToBytes(base64 + '='.repeat((4 - base64.length % 4) % 4));
 }
 
+
+function metaBlocked(meta) {
+    if (!meta) return false;
+    if (meta.exp && Date.now() > meta.exp) { showError('Catatan ini sudah kedaluwarsa dan tidak dapat dibuka lagi.'); return true; }
+    if (meta.burn) {
+        const key = 'fstore-burn-' + (token || location.hash.slice(0, 64));
+        if (localStorage.getItem(key)) { showError('Catatan ini sudah hangus setelah dibaca.'); return true; }
+        localStorage.setItem(key, '1');
+    }
+    return false;
+}
+
 async function fetchEmbeddedNote() {
     const match = window.location.hash.match(/^#n=([pe])\.([zr])\.(.+)$/);
     if (!match) return false;
@@ -68,7 +80,7 @@ async function fetchEmbeddedNote() {
             document.getElementById('viewPassword').focus();
         } else {
             const note = JSON.parse(payload);
-            displayNote(note.title || 'Catatan tanpa judul', note.content || '');
+            if (!metaBlocked(note.meta)) displayNote(note.title || 'Catatan tanpa judul', note.content || '');
         }
     } catch (e) {
         showError('Link catatan ini rusak atau terpotong. Minta pengirim mengirim ulang link lengkapnya.');
@@ -104,7 +116,10 @@ async function fetchNote() {
         document.getElementById('passwordSection').classList.remove('hidden');
         document.getElementById('viewPassword').focus();
     } else {
-        displayNote(noteData.title, noteData.content);
+        if (typeof noteData.content === 'string' && noteData.content.startsWith('META1:')) {
+            const wrapped = JSON.parse(noteData.content.slice(6));
+            if (!metaBlocked(wrapped.meta)) displayNote(noteData.title, wrapped.content);
+        } else displayNote(noteData.title, noteData.content);
     }
 }
 
@@ -136,7 +151,7 @@ async function unlockNote() {
     if (isEncrypted(noteData)) {
         try {
             const decrypted = await decryptNote(noteData.content, inputPass);
-            displayNote(decrypted.title, decrypted.content);
+            if (!metaBlocked(decrypted.meta)) displayNote(decrypted.title, decrypted.content);
         } catch (e) {
             errorMsg.innerText = 'Password salah!';
         }
