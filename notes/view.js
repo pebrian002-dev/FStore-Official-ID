@@ -43,25 +43,63 @@ async function decryptNote(storedContent, password) {
     return JSON.parse(new TextDecoder().decode(plaintext));
 }
 
+async function decompressBytes(bytes) {
+    const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+    return new TextDecoder().decode(await new Response(stream).arrayBuffer());
+}
+
+function base64UrlToBytes(text) {
+    const base64 = text.replace(/-/g, '+').replace(/_/g, '/');
+    return base64ToBytes(base64 + '='.repeat((4 - base64.length % 4) % 4));
+}
+
+async function fetchEmbeddedNote() {
+    const match = window.location.hash.match(/^#n=([pe])\.([zr])\.(.+)$/);
+    if (!match) return false;
+    try {
+        const bytes = base64UrlToBytes(match[3]);
+        const payload = match[2] === 'z'
+            ? await decompressBytes(bytes)
+            : new TextDecoder().decode(bytes);
+        if (match[1] === 'e') {
+            noteData = { title: 'Catatan terenkripsi', content: payload, password: null };
+            document.getElementById('loadingSection').classList.add('hidden');
+            document.getElementById('passwordSection').classList.remove('hidden');
+            document.getElementById('viewPassword').focus();
+        } else {
+            const note = JSON.parse(payload);
+            displayNote(note.title || 'Catatan tanpa judul', note.content || '');
+        }
+    } catch (e) {
+        showError('Link catatan ini rusak atau terpotong. Minta pengirim mengirim ulang link lengkapnya.');
+    }
+    return true;
+}
+
 async function fetchNote() {
+    if (await fetchEmbeddedNote()) return;
     if (!token) {
-        showError('Token tidak ditemukan di URL.');
+        showError('Link catatan tidak lengkap. Minta pengirim mengirim ulang linknya.');
         return;
     }
 
-    const { data, error } = await supabase
-        .from('notes')
-        .select('token,title,content,password')
-        .eq('token', token)
-        .single();
+    let data = null, error = null;
+    try {
+        const result = await Promise.race([
+            supabase.from('notes').select('token,title,content,password').eq('token', token).single(),
+            new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), 10000))
+        ]);
+        data = result.data; error = result.error;
+    } catch (e) { error = e; }
 
     if (error || !data) {
-        showError('Catatan tidak ditemukan atau sudah dihapus.');
+        showError('Catatan tidak ditemukan, sudah dihapus, atau server sedang tidak merespons. Coba muat ulang halaman ini.');
         return;
     }
 
     noteData = data;
 
+    document.getElementById('loadingSection').classList.add('hidden');
     if (isEncrypted(noteData) || noteData.password) {
         document.getElementById('passwordSection').classList.remove('hidden');
         document.getElementById('viewPassword').focus();
@@ -75,6 +113,7 @@ function isEncrypted(note) {
 }
 
 function displayNote(title, content) {
+    document.getElementById('loadingSection').classList.add('hidden');
     document.getElementById('passwordSection').classList.add('hidden');
     document.getElementById('noteSection').classList.remove('hidden');
     document.getElementById('noteTitle').innerText = title;
@@ -82,6 +121,7 @@ function displayNote(title, content) {
 }
 
 function showError(message) {
+    document.getElementById('loadingSection').classList.add('hidden');
     document.getElementById('passwordSection').classList.add('hidden');
     document.getElementById('noteSection').classList.remove('hidden');
     document.getElementById('noteTitle').innerText = message;
@@ -118,3 +158,14 @@ document.getElementById('viewPassword')?.addEventListener('keydown', (event) => 
 });
 
 fetchNote();
+
+document.getElementById('toggleViewPw')?.addEventListener('click', () => {
+    const input = document.getElementById('viewPassword');
+    input.type = input.type === 'password' ? 'text' : 'password';
+    document.getElementById('toggleViewPw').textContent = input.type === 'password' ? 'Lihat' : 'Sembunyi';
+});
+document.getElementById('copyContentBtn')?.addEventListener('click', async () => {
+    const text = document.getElementById('noteContent').innerText;
+    try { await navigator.clipboard.writeText(text); } catch (e) {}
+    document.getElementById('copyStatus').textContent = 'Isi catatan tersalin.';
+});

@@ -28,23 +28,29 @@
     </button>
 
         <span class="notes-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h6M9 16h6"/></svg></span>
-        <div class="header"><h1>Bagikan Catatan</h1><p>Tulis catatan, lalu dapatkan link untuk membagikannya. Tambahkan password bila catatan perlu dikunci.</p></div>
+        <div class="header"><h1>Bagikan Catatan</h1><p>1. Tulis catatan &nbsp;·&nbsp; 2. Atur password bila perlu &nbsp;·&nbsp; 3. Salin link dan bagikan. Penerima tinggal membuka linknya, tanpa akun.</p></div>
 
-        <div class="form-group"><label for="title">Judul catatan</label><input type="text" id="title" placeholder="Contoh: Informasi pesanan" required autocomplete="off">
+        <div class="form-group"><label for="title">Judul catatan (opsional)</label><input type="text" id="title" placeholder="Contoh: Informasi pesanan" autocomplete="off">
         </div>
         
-        <div class="form-group"><label for="content">Isi catatan</label><textarea id="content" placeholder="Ketik isi catatan di sini..." required></textarea>
+        <div class="form-group"><label for="content">Isi catatan</label><textarea id="content" placeholder="Ketik isi catatan di sini..." required></textarea><p class="hint"><span id="charCount">0</span> karakter · draf tersimpan otomatis di perangkat ini</p>
         </div>
         
-        <div class="form-group"><label for="password">Password (opsional)</label><input type="password" id="password" placeholder="Kosongkan bila tidak dikunci" autocomplete="new-password"><p class="hint">Bila diisi, catatan dienkripsi di browser Anda dan hanya dapat dibuka dengan password tersebut.</p></div>
+        <div class="form-group"><label for="password">Password (opsional)</label><div class="pw-row"><input type="password" id="password" placeholder="Kosongkan bila tidak dikunci" autocomplete="new-password"><button type="button" id="togglePw" class="ghost-btn">Lihat</button></div><p class="hint">Bila diisi, catatan dienkripsi di browser Anda dan hanya dapat dibuka dengan password tersebut.</p></div>
         
-        <button id="saveBtn" class="primary-btn">Simpan & Dapatkan Link</button>
+        <button id="saveBtn" class="primary-btn">Buat Link Catatan</button><p id="statusMsg" class="status-text" role="status"></p>
 
         <div id="resultBox" class="success-box hidden">
             <p>Catatan berhasil dibuat. Salin link berikut untuk membagikannya.</p>
             <div class="link-wrapper">
                 <input type="text" id="shareLink" readonly>
-                <button id="copyBtn">Salin</button>
+                <button id="copyBtn">Salin Link</button>
+            </div>
+            <p id="linkNote" class="hint"></p>
+            <div class="result-actions">
+                <a id="openLink" class="ghost-btn" target="_blank" rel="noopener noreferrer">Buka Catatan</a>
+                <a id="waLink" class="ghost-btn" target="_blank" rel="noopener noreferrer">Bagikan via WhatsApp</a>
+                <button type="button" id="newNoteBtn" class="ghost-btn">Buat Catatan Baru</button>
             </div>
         </div>
     </div>

@@ -27,10 +27,11 @@
         </svg>
     </button>
 
+        <div id="loadingSection"><div class="header" style="text-align:center"><h1>Memuat catatan…</h1><p>Sebentar, catatan sedang diambil.</p></div></div>
         <!-- Bagian Password -->
         <div id="passwordSection" class="hidden">
             <div class="header" style="text-align:center"><span class="lock-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></span><h1>Catatan Terkunci</h1><p>Masukkan password untuk membuka catatan ini.</p></div>
-            <div class="form-group"><label for="viewPassword">Password catatan</label><input type="password" id="viewPassword" placeholder="Masukkan password" autocomplete="current-password">
+            <div class="form-group"><label for="viewPassword">Password catatan</label><div class="pw-row"><input type="password" id="viewPassword" placeholder="Masukkan password" autocomplete="current-password"><button type="button" id="toggleViewPw" class="ghost-btn">Lihat</button></div>
             </div>
             <button id="unlockBtn" class="primary-btn">Buka Catatan</button>
             <p id="errorMsg" class="error-text"></p>
@@ -41,7 +42,11 @@
             <h1 id="noteTitle" class="note-title">Memuat...</h1>
             <div id="noteContent" class="note-content"></div>
             
-            <a href="index.html" class="back-link">← Buat Catatan Baru</a>
+            <div class="result-actions">
+                <button type="button" id="copyContentBtn" class="ghost-btn">Salin Isi Catatan</button>
+                <a href="index.html" class="ghost-btn">Buat Catatan Baru</a>
+            </div>
+            <p id="copyStatus" class="status-text" role="status"></p>
         </div>
     </div>
 
