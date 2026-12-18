@@ -108,6 +108,19 @@ $('togglePw').addEventListener('click', () => {
     $('togglePw').textContent = input.type === 'password' ? 'Lihat' : 'Sembunyi';
 });
 
+
+async function shortenUrl(longUrl) {
+    for (let attempt = 0; attempt < 3; attempt++) {
+        const code = generateToken().slice(0, 6);
+        try {
+            const { error } = await withTimeout(
+                supabase.from('shortlinks').insert([{ code, url: longUrl }]), 8000);
+            if (!error) return new URL('../s/' + code, window.location.href).href;
+        } catch (e) { return null; }
+    }
+    return null;
+}
+
 $('saveBtn').addEventListener('click', async () => {
     const title = $('title').value.trim() || 'Catatan tanpa judul';
     const content = $('content').value;
@@ -141,13 +154,14 @@ $('saveBtn').addEventListener('click', async () => {
         btn.disabled = false;
         btn.innerText = 'Buat Link Catatan';
     }
+    const shortUrl = await shortenUrl(shareUrl);
+    if (shortUrl) shareUrl = shortUrl;
     $('resultBox').classList.remove('hidden');
-    $('shortenBtn').textContent = 'Perpendek Link'; $('shortenBtn').disabled = false;
     $('shareLink').value = shareUrl;
     $('openLink').href = shareUrl;
     $('waLink').href = 'https://wa.me/?text=' + encodeURIComponent(shareUrl);
     $('linkNote').textContent = embedded
-        ? 'Server catatan sedang tidak merespons, jadi isi catatan dibawa langsung di dalam link ini. Link tetap bisa dibuka penerima seperti biasa' + (shareUrl.length > 6000 ? ', tetapi linknya panjang karena catatannya panjang — sebagian aplikasi chat bisa memotongnya.' : '.')
+        ? 'Siapa pun yang punya link ini bisa membaca catatannya.'
         : (password ? 'Catatan terkunci password. Kirim passwordnya lewat jalur lain, jangan bersama link.' : 'Siapa pun yang punya link ini bisa membaca catatannya.');
     $('resultBox').scrollIntoView({ behavior: 'smooth', block: 'center' });
     localStorage.removeItem(draftKey);
@@ -169,45 +183,4 @@ $('newNoteBtn').addEventListener('click', () => {
     localStorage.removeItem(draftKey);
     $('content').focus();
     window.scrollTo({ top: 0, behavior: 'smooth' });
-});
-
-$('shortenBtn').addEventListener('click', async () => {
-    const longUrl = $('shareLink').value;
-    if (!longUrl || longUrl.length < 60) { setStatus('Link ini sudah pendek.'); return; }
-    const btn = $('shortenBtn');
-    btn.disabled = true; btn.textContent = 'Memperpendek…';
-    let shortUrl = null;
-    // 1) Shortlink domain sendiri lewat Supabase: fstore.web.id/s/xxxxxx
-    for (let attempt = 0; attempt < 3 && !shortUrl; attempt++) {
-        const code = generateToken().slice(0, 6);
-        try {
-            const { error } = await withTimeout(
-                supabase.from('shortlinks').insert([{ code, url: longUrl }]), 8000);
-            if (!error) shortUrl = new URL('../s/' + code, window.location.href).href;
-        } catch (e) { break; }
-    }
-    // 2) Cadangan layanan pihak ketiga bila server sendiri tidak merespons
-    if (!shortUrl) {
-        try {
-            const res = await withTimeout(fetch('https://shrtr.top/api/v1/shorten', {
-                method: 'POST', headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ url: longUrl })
-            }), 10000);
-            const data = await res.json();
-            shortUrl = data.short_url || null;
-        } catch (e) {}
-    }
-    btn.disabled = false;
-    if (shortUrl) {
-        $('shareLink').value = shortUrl;
-        $('openLink').href = shortUrl;
-        $('waLink').href = 'https://wa.me/?text=' + encodeURIComponent(shortUrl);
-        btn.textContent = 'Link Sudah Pendek';
-        $('linkNote').textContent = shortUrl.includes('fstore.web.id/s/')
-            ? 'Link pendek domain Anda sendiri. Siapa pun yang punya link ini bisa membuka catatannya.'
-            : 'Link diperpendek lewat layanan shortlink pihak ketiga, yang menyimpan alamat tujuan link ini. Untuk catatan sensitif, gunakan password dan kirim passwordnya lewat jalur lain.';
-    } else {
-        btn.textContent = 'Perpendek Link';
-        setStatus('Layanan perpendek link sedang tidak merespons. Link panjang tetap bisa dibagikan.');
-    }
 });
