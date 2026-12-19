@@ -302,7 +302,7 @@ footer a{color:#486581;text-decoration:none;margin-right:16px}
  .footer-in{padding:18px 16px}
 }
 </style>
-</head>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "FStore Decoder — QR Decoder 2FA", "url": "https://fstore.web.id/decode/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "IDR"}, "description": "Decode QR code Google Authenticator menjadi secret key langsung di browser. Upload gambar, kamera, atau link, tanpa data dikirim ke server."}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "FStore Official", "item": "https://fstore.web.id/"}, {"@type": "ListItem", "position": 2, "name": "QR Decoder 2FA", "item": "https://fstore.web.id/decode/"}]}]}</script></head>
 <body class="min-h-[100dvh] w-full flex flex-col font-sans antialiased">
 
 <header class="site-header"><div class="header-in">
@@ -480,7 +480,10 @@ footer a{color:#486581;text-decoration:none;margin-right:16px}
 <p>FStore Decoder membaca <strong>QR code 2FA</strong> dan menampilkan <strong>secret key</strong> di dalamnya, berguna saat Anda memindahkan autentikasi dua faktor dari aplikasi authenticator ke perangkat atau layanan lain. Decoder ini menampilkan secret key-nya, bukan kode 6 digit; untuk membuat kode, buka <a href="../2fa/">FStore 2FA</a>.</p>
 <h3>Yang bisa dibaca</h3><ul><li>QR code 2FA biasa dari halaman pengaturan keamanan layanan, berisi link <code>otpauth://</code>.</li><li>QR ekspor Google Authenticator (<code>otpauth-migration://</code>) dari menu Transfer akun, yang dapat berisi banyak akun sekaligus.</li><li>Link otpauth atau otpauth-migration yang ditempel langsung sebagai teks.</li></ul>
 <h3>Cara memindahkan 2FA dari aplikasi</h3><ol><li>Di Google Authenticator, buka menu lalu pilih Transfer akun dan Ekspor akun, kemudian pilih akun yang ingin dipindahkan.</li><li>Foto atau screenshot QR code yang tampil. Bila screenshot diblokir aplikasi, foto layarnya dengan HP lain.</li><li>Unggah gambarnya di halaman ini. Secret key tiap akun akan ditampilkan dan dapat disalin.</li></ol>
-<h3>Keamanan</h3><p>Gambar QR diproses di browser Anda dan tidak diupload ke server. Secret key setara kata sandi, jadi simpan di tempat aman dan jangan membagikan hasil decode ke orang lain.</p></section>
+<h3>Keamanan</h3><p>Gambar QR diproses di browser Anda dan tidak diupload ke server. Secret key setara kata sandi, jadi simpan di tempat aman dan jangan membagikan hasil decode ke orang lain.</p><h3>Pertanyaan umum</h3>
+<p><strong>Apa bedanya Decoder dan halaman 2FA?</strong><br>Decoder membaca QR code dan menampilkan secret key di dalamnya. Untuk membuat kode 6 digit dari secret key itu, buka <a href="../2fa/">halaman 2FA</a>.</p>
+<p><strong>Apakah gambar QR saya diupload ke server?</strong><br>Tidak. Gambar diproses langsung di browser Anda, jadi secret key tidak dikirim atau disimpan di server kami.</p>
+<p><strong>QR ekspor Google Authenticator bisa dibaca?</strong><br>Bisa, termasuk QR dari menu Transfer akun yang berisi banyak akun sekaligus. Secret key tiap akun akan ditampilkan dan dapat disalin.</p></section>
 </main>
 <footer><div class="footer-in"><div>&copy; 2026 FStore Official</div>
 <div><a href="../kebijakan-garansi/">Garansi</a><a href="../toko/">Toko</a><a href="../">Mail</a><a href="../2fa/">2FA</a><a href="../notes/">Notes</a></div></div></footer>
