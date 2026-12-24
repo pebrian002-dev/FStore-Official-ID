@@ -1,4 +1,4 @@
-import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm';
+const { createClient } = window.supabase;
 
 // Project Supabase fstore-notes (region Singapore)
 const supabaseUrl = 'https://lhzcwjrofiptipnanpji.supabase.co';
