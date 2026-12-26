@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Statistik Kunjungan | FStore Official</title>
+<link rel="icon" type="image/svg+xml" href="https://fstore.web.id/assets/favicon-mail.svg">
+<style>
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#f6f8fb;color:#0a2540;margin:0;padding:32px 16px}
+.box{max-width:640px;margin:0 auto;background:#fff;border:1px solid #e3e8ef;border-radius:16px;padding:28px}
+h1{font-size:22px;margin:0 0 4px}.sub{color:#5b6b82;font-size:14px;margin:0 0 20px}
+.total{font-size:40px;font-weight:800;margin:8px 0 2px}.total-label{color:#5b6b82;font-size:13px;margin-bottom:20px}
+table{width:100%;border-collapse:collapse;font-size:15px}td{padding:10px 4px;border-top:1px solid #eef2f7}
+td:last-child{text-align:right;font-weight:700}
+.note{color:#5b6b82;font-size:13px;margin-top:18px;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="box">
+<h1>Statistik Kunjungan FStore</h1>
+<p class="sub">Dihitung sejak penghitung dipasang. Satu kunjungan per halaman per sesi browser, tanpa cookie.</p>
+<div class="total" id="total">…</div>
+<div class="total-label">total kunjungan semua halaman</div>
+<table id="rows"><tr><td>Memuat…</td><td></td></tr></table>
+<p class="note">Halaman ini tidak diindeks mesin pencari. Angka mulai dari nol sejak 24 Desember 2026, jadi wajar bila awalnya kecil.</p>
+</div>
+<script>
+fetch('https://lhzcwjrofiptipnanpji.supabase.co/rest/v1/rpc/visit_stats', {
+  method: 'POST',
+  headers: {
+    'apikey': 'sb_publishable_FAo-tLPsSr-m90j9cSSMcQ_iKId_J4Q',
+    'Authorization': 'Bearer sb_publishable_FAo-tLPsSr-m90j9cSSMcQ_iKId_J4Q',
+    'Content-Type': 'application/json'
+  },
+  body: '{}'
+}).then(function(r){ return r.json(); }).then(function(rows){
+  var total = 0, html = '';
+  (rows || []).forEach(function(row){
+    total += Number(row.visits);
+    html += '<tr><td>' + row.page.replace(/</g,'&lt;') + '</td><td>' + Number(row.visits).toLocaleString('id-ID') + '</td></tr>';
+  });
+  document.getElementById('total').textContent = total.toLocaleString('id-ID');
+  document.getElementById('rows').innerHTML = html || '<tr><td>Belum ada kunjungan tercatat.</td><td>0</td></tr>';
+}).catch(function(){
+  document.getElementById('total').textContent = '—';
+  document.getElementById('rows').innerHTML = '<tr><td>Gagal memuat statistik. Coba segarkan halaman.</td><td></td></tr>';
+});
+</script>
+</body>
+</html>
